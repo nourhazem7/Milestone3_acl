@@ -1,0 +1,378 @@
+[
+ {
+  "template": "driver_season_stats",
+  "question": "How many podiums did Leclerc get in 2022?",
+  "params": {
+   "driver_id": 844,
+   "year_from": 2022,
+   "year_to": 2022
+  },
+  "expected_rows": [
+   {
+    "Driver": "Charles Leclerc",
+    "From_Season": 2022,
+    "To_Season": 2022,
+    "Entries": 22,
+    "Points": 291.0,
+    "Wins": 3,
+    "Podiums": 11,
+    "Best_Finish": 1.0
+   }
+  ]
+ },
+ {
+  "template": "driver_circuit_record",
+  "question": "How many wins did Hamilton have at Silverstone before 2020?",
+  "params": {
+   "driver_id": 1,
+   "circuit_id": 9,
+   "year_from": 1950,
+   "year_to": 2019
+  },
+  "expected_rows": [
+   {
+    "Driver": "Lewis Hamilton",
+    "Circuit": "Silverstone Circuit",
+    "From_Season": 2007,
+    "To_Season": 2019,
+    "Starts": 13,
+    "Wins": 6,
+    "Podiums": 9,
+    "Avg_Finish": 3.46,
+    "Best_Finish": 1.0
+   }
+  ]
+ },
+ {
+  "template": "constructor_season_stats",
+  "question": "How many points did Ferrari score in 2019?",
+  "params": {
+   "constructor_id": 6,
+   "year_from": 2019,
+   "year_to": 2019
+  },
+  "expected_rows": [
+   {
+    "Constructor": "Ferrari",
+    "From_Season": 2019,
+    "To_Season": 2019,
+    "Races": 21,
+    "Entries": 42,
+    "Points": 504.0,
+    "Wins": 3,
+    "Podiums": 19
+   }
+  ]
+ },
+ {
+  "template": "constructor_reliability",
+  "question": "How reliable was Williams between 2014 and 2021?",
+  "params": {
+   "constructor_id": 3,
+   "year_from": 2014,
+   "year_to": 2021
+  },
+  "expected_rows": [
+   {
+    "Constructor": "Williams",
+    "From_Season": 2014,
+    "To_Season": 2021,
+    "Entries": 320,
+    "Classified": 266,
+    "Reliability": 0.8312
+   }
+  ]
+ },
+ {
+  "template": "teammate_head_to_head",
+  "question": "Who finished ahead more often, Norris or Ricciardo?",
+  "params": {
+   "driver_id": 846,
+   "driver_id_2": 817,
+   "year_from": 1950,
+   "year_to": 2024
+  },
+  "expected_rows": [
+   {
+    "Driver_1": "Lando Norris",
+    "Driver_2": "Daniel Ricciardo",
+    "Constructor": "McLaren",
+    "From_Season": 2021,
+    "To_Season": 2022,
+    "Shared_Races": 44,
+    "Driver_1_Ahead": 32,
+    "Driver_2_Ahead": 12
+   }
+  ]
+ },
+ {
+  "template": "race_result",
+  "question": "Who won the 2019 German Grand Prix?",
+  "params": {
+   "race_id": 1020,
+   "top_n": 3
+  },
+  "expected_rows": [
+   {
+    "Season": 2019,
+    "Race": "German Grand Prix",
+    "Date": "2019-07-28",
+    "Circuit": "Hockenheimring",
+    "Position": 1,
+    "Driver": "Max Verstappen",
+    "Constructor": "Red Bull",
+    "Grid": 2,
+    "Points": 26.0,
+    "Status": "Finished",
+    "Time": "1:44:31.275"
+   },
+   {
+    "Season": 2019,
+    "Race": "German Grand Prix",
+    "Date": "2019-07-28",
+    "Circuit": "Hockenheimring",
+    "Position": 2,
+    "Driver": "Sebastian Vettel",
+    "Constructor": "Ferrari",
+    "Grid": 20,
+    "Points": 18.0,
+    "Status": "Finished",
+    "Time": "+7.333"
+   },
+   {
+    "Season": 2019,
+    "Race": "German Grand Prix",
+    "Date": "2019-07-28",
+    "Circuit": "Hockenheimring",
+    "Position": 3,
+    "Driver": "Daniil Kvyat",
+    "Constructor": "Toro Rosso",
+    "Grid": 14,
+    "Points": 15.0,
+    "Status": "Finished",
+    "Time": "+8.305"
+   }
+  ]
+ },
+ {
+  "template": "circuit_info",
+  "question": "Where is Suzuka and how many races has it held?",
+  "params": {
+   "circuit_id": 22,
+   "year_from": 1950,
+   "year_to": 2024
+  },
+  "expected_rows": [
+   {
+    "Circuit": "Suzuka Circuit",
+    "Location": "Suzuka",
+    "Country": "Japan",
+    "Races_Held": 34,
+    "First_Season": 1987,
+    "Last_Season": 2024,
+    "Grand_Prix_Names": [
+     "Japanese Grand Prix"
+    ]
+   }
+  ]
+ },
+ {
+  "template": "qualifying_driver",
+  "question": "How many poles did Verstappen get in 2023?",
+  "params": {
+   "driver_id": 830,
+   "year_from": 2023,
+   "year_to": 2023
+  },
+  "expected_rows": [
+   {
+    "Driver": "Max Verstappen",
+    "From_Season": 2023,
+    "To_Season": 2023,
+    "Qualifying_Sessions": 22,
+    "Poles": 13,
+    "Q3_Appearances": 19,
+    "Best_Qualifying": 1
+   }
+  ]
+ },
+ {
+  "template": "qualifying_race",
+  "question": "Who qualified on pole for the 2021 Italian Grand Prix?",
+  "params": {
+   "race_id": 1065,
+   "top_n": 3
+  },
+  "expected_rows": [
+   {
+    "Season": 2021,
+    "Race": "Italian Grand Prix",
+    "Qualifying_Position": 1,
+    "Driver": "Valtteri Bottas",
+    "Constructor": "Mercedes",
+    "Q1": "1:20.685",
+    "Q2": "1:20.032",
+    "Q3": "1:19.555"
+   },
+   {
+    "Season": 2021,
+    "Race": "Italian Grand Prix",
+    "Qualifying_Position": 2,
+    "Driver": "Lewis Hamilton",
+    "Constructor": "Mercedes",
+    "Q1": "1:20.543",
+    "Q2": "1:19.936",
+    "Q3": "1:19.651"
+   },
+   {
+    "Season": 2021,
+    "Race": "Italian Grand Prix",
+    "Qualifying_Position": 3,
+    "Driver": "Max Verstappen",
+    "Constructor": "Red Bull",
+    "Q1": "1:21.035",
+    "Q2": "1:20.229",
+    "Q3": "1:19.966"
+   }
+  ]
+ },
+ {
+  "template": "grid_gains",
+  "question": "Which driver gained the most places from the grid at Monza in 2021?",
+  "params": {
+   "race_id": 1065,
+   "top_n": 3
+  },
+  "expected_rows": [
+   {
+    "Season": 2021,
+    "Race": "Italian Grand Prix",
+    "Driver": "Valtteri Bottas",
+    "Grid": 19,
+    "Finish": 3,
+    "Places_Gained": 16
+   },
+   {
+    "Season": 2021,
+    "Race": "Italian Grand Prix",
+    "Driver": "George Russell",
+    "Grid": 14,
+    "Finish": 9,
+    "Places_Gained": 5
+   },
+   {
+    "Season": 2021,
+    "Race": "Italian Grand Prix",
+    "Driver": "Sergio Pérez",
+    "Grid": 8,
+    "Finish": 5,
+    "Places_Gained": 3
+   }
+  ]
+ },
+ {
+  "template": "pit_stop_stats",
+  "question": "What was the fastest pit stop at the 2023 Qatar Grand Prix?",
+  "params": {
+   "race_id": 1115,
+   "top_n": 3
+  },
+  "expected_rows": [
+   {
+    "Season": 2023,
+    "Race": "Qatar Grand Prix",
+    "Total_Stops": 54,
+    "Avg_Stops_Per_Driver": 3.0,
+    "Driver": "Oscar Piastri",
+    "Stops": 3,
+    "Fastest_Stop_s": 27.489
+   },
+   {
+    "Season": 2023,
+    "Race": "Qatar Grand Prix",
+    "Total_Stops": 54,
+    "Avg_Stops_Per_Driver": 3.0,
+    "Driver": "Charles Leclerc",
+    "Stops": 3,
+    "Fastest_Stop_s": 27.513
+   },
+   {
+    "Season": 2023,
+    "Race": "Qatar Grand Prix",
+    "Total_Stops": 54,
+    "Avg_Stops_Per_Driver": 3.0,
+    "Driver": "Yuki Tsunoda",
+    "Stops": 3,
+    "Fastest_Stop_s": 27.596
+   }
+  ]
+ },
+ {
+  "template": "season_overview",
+  "question": "Who scored the most points in 2016?",
+  "params": {
+   "year": 2016,
+   "top_n": 3
+  },
+  "expected_rows": [
+   {
+    "Season": 2016,
+    "Races": 21,
+    "Drivers": 24,
+    "Driver": "Nico Rosberg",
+    "Points": 385.0,
+    "Wins": 9
+   },
+   {
+    "Season": 2016,
+    "Races": 21,
+    "Drivers": 24,
+    "Driver": "Lewis Hamilton",
+    "Points": 380.0,
+    "Wins": 10
+   },
+   {
+    "Season": 2016,
+    "Races": 21,
+    "Drivers": 24,
+    "Driver": "Daniel Ricciardo",
+    "Points": 256.0,
+    "Wins": 1
+   }
+  ]
+ },
+ {
+  "template": "prerace_driver_at_circuit",
+  "question": "(prediction explainer) Norris at Miami before the 2024 Miami Grand Prix",
+  "params": {
+   "driver_id": 846,
+   "race_id": 1126
+  },
+  "expected_rows": [
+   {
+    "Circuit": "Miami International Autodrome",
+    "Driver": "Lando Norris",
+    "Previous_Starts": 2,
+    "Previous_Wins": 0,
+    "Previous_Podiums": 0,
+    "Avg_Finish": 18.0
+   }
+  ]
+ },
+ {
+  "template": "prerace_constructor_reliability",
+  "question": "(prediction explainer) McLaren reliability before the 2024 Miami Grand Prix",
+  "params": {
+   "constructor_id": 1,
+   "race_id": 1126
+  },
+  "expected_rows": [
+   {
+    "Constructor": "McLaren",
+    "Entries": 54,
+    "Classified": 50,
+    "Reliability": 0.9259
+   }
+  ]
+ }
+]

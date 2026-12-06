@@ -1,0 +1,9 @@
+# Copy this file to config.txt (same folder) and fill in your own values.
+# config.txt is ignored by git, so your password and keys are never committed.
+URI=neo4j+ssc://xxxxxxxx.databases.neo4j.io
+USERNAME=neo4j
+PASSWORD=your_password
+# DATABASE=neo4j            (optional; leave out to use the server's default database)
+
+# LLM provider keys go here later, one per line, e.g.
+# GROQ_API_KEY=...

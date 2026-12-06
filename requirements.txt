@@ -1,0 +1,15 @@
+# Exact versions the Milestone 1 model was saved with (recorded inside models/podium_model.joblib).
+# Do NOT change these four: the saved model may not load with other versions.
+scikit-learn==1.6.1
+shap==0.54.1
+pandas==2.3.3
+numpy==2.1.3
+
+# Other libraries used by the app (add a version once the team has tested one)
+joblib
+neo4j
+streamlit
+matplotlib
+lime
+
+# Add here when chosen: the LLM provider client(s) and, if used, the embedding library.
