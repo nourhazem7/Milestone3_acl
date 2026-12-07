@@ -1,0 +1,104 @@
+[
+  {
+    "id": "pred_01",
+    "driver_id": 822,
+    "driver_name": "Valtteri Bottas",
+    "constructor_id": 131,
+    "race_id": 1046,
+    "race": {
+      "name": "Sakhir Grand Prix",
+      "year": 2020,
+      "date": "2020-12-06",
+      "circuit": "Bahrain International Circuit"
+    },
+    "predicted_podium": true,
+    "probability": 0.9279,
+    "actual_podium": false,
+    "actual_finish": 8
+  },
+  {
+    "id": "pred_02",
+    "driver_id": 830,
+    "driver_name": "Max Verstappen",
+    "constructor_id": 9,
+    "race_id": 1052,
+    "race": {
+      "name": "Bahrain Grand Prix",
+      "year": 2021,
+      "date": "2021-03-28",
+      "circuit": "Bahrain International Circuit"
+    },
+    "predicted_podium": true,
+    "probability": 0.6204,
+    "actual_podium": true,
+    "actual_finish": 2
+  },
+  {
+    "id": "pred_03",
+    "driver_id": 844,
+    "driver_name": "Charles Leclerc",
+    "constructor_id": 6,
+    "race_id": 1130,
+    "race": {
+      "name": "Spanish Grand Prix",
+      "year": 2024,
+      "date": "2024-06-23",
+      "circuit": "Circuit de Barcelona-Catalunya"
+    },
+    "predicted_podium": true,
+    "probability": 0.3986,
+    "actual_podium": false,
+    "actual_finish": 5
+  },
+  {
+    "id": "pred_04",
+    "driver_id": 849,
+    "driver_name": "Nicholas Latifi",
+    "constructor_id": 3,
+    "race_id": 1036,
+    "race": {
+      "name": "Spanish Grand Prix",
+      "year": 2020,
+      "date": "2020-08-16",
+      "circuit": "Circuit de Barcelona-Catalunya"
+    },
+    "predicted_podium": false,
+    "probability": 0.0013,
+    "actual_podium": false,
+    "actual_finish": 18
+  },
+  {
+    "id": "pred_05",
+    "driver_id": 852,
+    "driver_name": "Yuki Tsunoda",
+    "constructor_id": 213,
+    "race_id": 1069,
+    "race": {
+      "name": "United States Grand Prix",
+      "year": 2021,
+      "date": "2021-10-24",
+      "circuit": "Circuit of the Americas"
+    },
+    "predicted_podium": false,
+    "probability": 0.0194,
+    "actual_podium": false,
+    "actual_finish": 9
+  },
+  {
+    "id": "pred_06",
+    "driver_id": 1,
+    "driver_name": "Lewis Hamilton",
+    "constructor_id": 131,
+    "race_id": 1132,
+    "race": {
+      "name": "British Grand Prix",
+      "year": 2024,
+      "date": "2024-07-07",
+      "circuit": "Silverstone Circuit"
+    },
+    "predicted_podium": false,
+    "probability": 0.3963,
+    "actual_podium": true,
+    "actual_finish": 1
+  }
+]

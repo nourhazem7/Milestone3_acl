@@ -1,0 +1,42 @@
+[
+    {"id": "qa_01", "category": "standard", "intent": "driver_performance", "template": "driver_season_stats", "question": "How many podiums did Leclerc get in 2022?", "params": {"driver_id": 844, "year_from": 2022, "year_to": 2022}},
+    {"id": "qa_02", "category": "standard", "intent": "driver_performance", "template": "driver_season_stats", "question": "How many wins and points did Lewis Hamilton score in 2019?", "params": {"driver_id": 1, "year_from": 2019, "year_to": 2019}},
+    {"id": "qa_03", "category": "standard", "intent": "driver_performance", "template": "driver_circuit_stats", "question": "How many wins did Hamilton have at Silverstone before 2020?", "params": {"driver_id": 1, "circuit_id": 9, "year_from": 1950, "year_to": 2019}},
+    {"id": "qa_04", "category": "standard", "intent": "driver_performance", "template": "driver_circuit_stats", "question": "What is Charles Leclerc's average finish at Monza?", "params": {"driver_id": 844, "circuit_id": 14}},
+    {"id": "qa_05", "category": "standard", "intent": "constructor_performance", "template": "constructor_season_points", "question": "How many points did Ferrari score in 2019?", "params": {"constructor_id": 6, "year_from": 2019, "year_to": 2019}},
+    {"id": "qa_06", "category": "standard", "intent": "constructor_performance", "template": "constructor_reliability", "question": "How reliable was Williams between 2014 and 2021?", "params": {"constructor_id": 3, "year_from": 2014, "year_to": 2021}},
+    {"id": "qa_07", "category": "standard", "intent": "constructor_performance", "template": "constructor_reliability", "question": "What was McLaren's non-finish rate in 2023?", "params": {"constructor_id": 1, "year_from": 2023, "year_to": 2023}},
+    {"id": "qa_08", "category": "standard", "intent": "head_to_head", "template": "teammate_head_to_head", "question": "Who finished ahead more often, Norris or Ricciardo at McLaren?", "params": {"driver_id": 846, "driver_id_2": 817, "constructor_id": 1}},
+    {"id": "qa_09", "category": "standard", "intent": "head_to_head", "template": "teammate_head_to_head", "question": "Compare Lewis Hamilton and Valtteri Bottas as teammates.", "params": {"driver_id": 1, "driver_id_2": 822}},
+    {"id": "qa_10", "category": "standard", "intent": "race_circuit_facts", "template": "race_podium", "question": "Who won the 2019 German Grand Prix?", "params": {"race_name": "German Grand Prix", "year": 2019}},
+    {"id": "qa_11", "category": "standard", "intent": "race_circuit_facts", "template": "race_podium", "question": "Who finished on the podium at the 2021 Italian Grand Prix?", "params": {"race_name": "Italian Grand Prix", "year": 2021}},
+    {"id": "qa_12", "category": "standard", "intent": "race_circuit_facts", "template": "circuit_info", "question": "Where is Suzuka located and how many races has it held?", "params": {"circuit_id": 22}},
+    {"id": "qa_13", "category": "standard", "intent": "race_circuit_facts", "template": "circuit_info", "question": "How many races were held at Silverstone between 2000 and 2020?", "params": {"circuit_id": 9, "year_from": 2000, "year_to": 2020}},
+    {"id": "qa_14", "category": "standard", "intent": "qualifying_grid", "template": "pole_positions", "question": "Who got the most pole positions in 2020?", "params": {"year_from": 2020, "year_to": 2020}},
+    {"id": "qa_15", "category": "standard", "intent": "qualifying_grid", "template": "pole_positions", "question": "How many pole positions did Max Verstappen take in 2023?", "params": {"driver_id": 830, "year_from": 2023, "year_to": 2023}},
+    {"id": "qa_16", "category": "standard", "intent": "qualifying_grid", "template": "grid_gain", "question": "Which driver gained the most places from the grid at Monza in 2021?", "params": {"circuit_id": 14, "year": 2021}},
+    {"id": "qa_17", "category": "standard", "intent": "qualifying_grid", "template": "q3_appearances", "question": "How many Q3 appearances did Leclerc make in 2022?", "params": {"driver_id": 844, "year_from": 2022, "year_to": 2022}},
+    {"id": "qa_18", "category": "standard", "intent": "pit_stops", "template": "fastest_pit_stop", "question": "What was the fastest pit stop at the 2023 Qatar Grand Prix?", "params": {"race_name": "Qatar Grand Prix", "year": 2023}},
+    {"id": "qa_19", "category": "standard", "intent": "pit_stops", "template": "avg_pit_stops", "question": "What was the average number of pit stops per driver in 2019?", "params": {"year": 2019}},
+    {"id": "qa_20", "category": "standard", "intent": "season_history", "template": "season_points_leader", "question": "Who scored the most points in 2021?", "params": {"year": 2021}},
+    {"id": "qa_21", "category": "standard", "intent": "season_history", "template": "drivers_in_season", "question": "How many drivers competed in the 2019 season?", "params": {"year": 2019}},
+    {"id": "qa_22", "category": "standard", "intent": "season_history", "template": "team_changes", "question": "Which drivers changed teams between 2020 and 2021?", "params": {"year_a": 2020, "year_b": 2021}},
+    {"id": "qa_23", "category": "standard", "intent": "driver_records", "template": "driver_profile", "question": "What is Max Verstappen's nationality and date of birth?", "params": {"driver_id": 830}},
+    {"id": "qa_24", "category": "standard", "intent": "driver_records", "template": "most_wins_at_circuit", "question": "Who has the most wins at Silverstone?", "params": {"circuit_id": 9}},
+    {"id": "qa_25", "category": "standard", "intent": "driver_records", "template": "youngest_winner", "question": "Who is the youngest Formula 1 race winner?", "params": {}},
+  
+    {"id": "qa_26", "category": "follow_up", "intent": "driver_performance", "template": "driver_circuit_stats", "prior_turns": ["How many wins did Hamilton have at Silverstone before 2020?"], "question": "And in 2020?", "params": {"driver_id": 1, "circuit_id": 9, "year_from": 2020, "year_to": 2020}},
+    {"id": "qa_27", "category": "follow_up", "intent": "driver_performance", "template": "driver_season_stats", "prior_turns": ["How many podiums did Leclerc get in 2022?"], "question": "What about Norris?", "params": {"driver_id": 846, "year_from": 2022, "year_to": 2022}},
+    {"id": "qa_28", "category": "follow_up", "intent": "driver_performance", "template": "driver_season_stats", "prior_turns": ["How many podiums did Leclerc get in 2022?", "What about Norris?"], "question": "2023?", "params": {"driver_id": 846, "year_from": 2023, "year_to": 2023}},
+  
+    {"id": "qa_29", "category": "ambiguous", "intent": "driver_performance", "template": "driver_season_stats", "question": "How many wins did Schumacher have in 2002?", "clarification_reply": "Michael Schumacher", "params": {"driver_id": 30, "year_from": 2002, "year_to": 2002}},
+    {"id": "qa_30", "category": "ambiguous", "intent": "driver_performance", "template": "driver_season_stats", "question": "How many points did Schumacher score in 2001?", "clarification_reply": "Ralf", "params": {"driver_id": 31, "year_from": 2001, "year_to": 2001}},
+  
+    {"id": "qa_31", "category": "empty_result", "intent": "pit_stops", "template": "fastest_pit_stop", "question": "What was the fastest pit stop at the 2005 Italian Grand Prix?", "params": {"race_name": "Italian Grand Prix", "year": 2005}},
+    {"id": "qa_32", "category": "empty_result", "intent": "qualifying_grid", "template": "q3_appearances", "question": "How many Q3 appearances did Michael Schumacher make in 1995?", "params": {"driver_id": 30, "year_from": 1995, "year_to": 1995}},
+    {"id": "qa_33", "category": "empty_result", "intent": "driver_performance", "template": "driver_season_stats", "question": "How many wins did Lando Norris have in 2015?", "params": {"driver_id": 846, "year_from": 2015, "year_to": 2015}},
+  
+    {"id": "qa_34", "category": "out_of_scope", "intent": "out_of_scope", "template": null, "question": "What is the weather in Cairo tomorrow?", "params": {}},
+    {"id": "qa_35", "category": "out_of_scope", "intent": "out_of_scope", "template": null, "question": "Who won the 2023 Sao Paulo sprint race?", "params": {}},
+    {"id": "qa_36", "category": "out_of_scope", "intent": "out_of_scope", "template": null, "question": "What is Lewis Hamilton's annual salary at Ferrari?", "params": {}}
+  ]

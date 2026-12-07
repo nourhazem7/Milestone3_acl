@@ -379,7 +379,7 @@ if __name__ == "__main__":
             ("driver_profile", dict(driver_id=did("Verstappen"))),
             ("most_wins_at_circuit", dict(circuit_id=silverstone)),
             ("youngest_winner", dict()),
-            ("fastest_pit_stop", dict(race_name="Qatar Grand Prix", year=2023)),  # empty-result path
+            ("fastest_pit_stop", dict(race_name="Italian Grand Prix", year=2005)),  # empty-result path (pre-2011)
         ]
         for name, ents in cases:
             out = run_template(s, name, ents)

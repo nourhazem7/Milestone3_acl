@@ -1,0 +1,901 @@
+[
+  {
+    "id": "pred_01",
+    "driver_name": "Valtteri Bottas",
+    "actual_podium": false,
+    "actual_finish": 8,
+    "payload": {
+      "probability": 0.927875061698177,
+      "predicted_podium": true,
+      "threshold": 0.39823971524452445,
+      "features": {
+        "driver_no_prior_standing": 0.0,
+        "constructor_no_prior_standing": 0.0,
+        "grid": 1.0,
+        "pre_race_driver_pos": 2.0,
+        "pre_race_driver_wins": 2.0,
+        "pre_race_constructor_pos": 1.0,
+        "pre_race_constructor_wins": 13.0,
+        "driver_podiums_last5": 2.0,
+        "driver_avg_finish_last5": 9.0,
+        "constructor_podiums_last5": 7.0,
+        "driver_prev_races": 154.0
+      },
+      "base_probability": 0.02934564646118514,
+      "units": "log-odds of a podium",
+      "top_up": [
+        {
+          "feature": "grid",
+          "value": 1.0,
+          "shap": 3.427422763557026,
+          "direction": "up"
+        },
+        {
+          "feature": "pre_race_constructor_wins",
+          "value": 13.0,
+          "shap": 0.9184294251747873,
+          "direction": "up"
+        },
+        {
+          "feature": "constructor_podiums_last5",
+          "value": 7.0,
+          "shap": 0.596249392714464,
+          "direction": "up"
+        }
+      ],
+      "top_down": [],
+      "lime": [
+        {
+          "rule": "grid <= 6.00",
+          "weight": 0.2661496206646162
+        },
+        {
+          "rule": "constructor_podiums_last5 > 2.00",
+          "weight": 0.05391159794446362
+        },
+        {
+          "rule": "driver_podiums_last5 > 1.00",
+          "weight": 0.04018460092599696
+        },
+        {
+          "rule": "pre_race_constructor_pos <= 3.00",
+          "weight": 0.03846247843765323
+        },
+        {
+          "rule": "pre_race_driver_pos <= 7.00",
+          "weight": 0.0253432664166312
+        },
+        {
+          "rule": "pre_race_driver_wins > 0.00",
+          "weight": 0.015561372531519123
+        }
+      ],
+      "global_importance": [
+        [
+          "grid",
+          1.3451832417676663
+        ],
+        [
+          "constructor_podiums_last5",
+          0.28717268583639677
+        ],
+        [
+          "driver_prev_races",
+          0.19343232892889406
+        ],
+        [
+          "driver_avg_finish_last5",
+          0.1605208329222528
+        ],
+        [
+          "pre_race_constructor_pos",
+          0.1499369180866951
+        ]
+      ],
+      "graph_facts": [
+        {
+          "template": "driver_circuit_stats",
+          "params": {
+            "driver_id": 822,
+            "circuit_id": 3,
+            "year_from": 1950,
+            "year_to": 2100,
+            "before_date": "2020-12-06"
+          },
+          "rows": [
+            {
+              "driver": "Valtteri Bottas",
+              "circuit": "Bahrain International Circuit",
+              "starts": 8,
+              "wins": 0,
+              "podiums": 3,
+              "avg_classified_finish": 6.249999999999999,
+              "best_finish": 2
+            }
+          ]
+        },
+        {
+          "template": "constructor_reliability",
+          "params": {
+            "constructor_id": 131,
+            "year_from": 2018,
+            "year_to": 2020,
+            "before_date": "2020-12-06"
+          },
+          "rows": [
+            {
+              "constructor": "Mercedes",
+              "year_from": 2018,
+              "year_to": 2020,
+              "entries": 114,
+              "finishes": 108,
+              "non_finishes": 6,
+              "non_finish_pct": 5.3
+            }
+          ]
+        }
+      ],
+      "race": {
+        "name": "Sakhir Grand Prix",
+        "year": 2020,
+        "date": "2020-12-06",
+        "circuit": "Bahrain International Circuit"
+      }
+    }
+  },
+  {
+    "id": "pred_02",
+    "driver_name": "Max Verstappen",
+    "actual_podium": true,
+    "actual_finish": 2,
+    "payload": {
+      "probability": 0.6204315449173993,
+      "predicted_podium": true,
+      "threshold": 0.39823971524452445,
+      "features": {
+        "driver_no_prior_standing": 1.0,
+        "constructor_no_prior_standing": 1.0,
+        "grid": 1.0,
+        "pre_race_driver_pos": 27.0,
+        "pre_race_driver_wins": 0.0,
+        "pre_race_constructor_pos": 12.0,
+        "pre_race_constructor_wins": 0.0,
+        "driver_podiums_last5": 2.0,
+        "driver_avg_finish_last5": 9.0,
+        "constructor_podiums_last5": 3.0,
+        "driver_prev_races": 119.0
+      },
+      "base_probability": 0.02934564646118514,
+      "units": "log-odds of a podium",
+      "top_up": [
+        {
+          "feature": "grid",
+          "value": 1.0,
+          "shap": 3.2786189923758875,
+          "direction": "up"
+        },
+        {
+          "feature": "constructor_podiums_last5",
+          "value": 3.0,
+          "shap": 0.3586596210174599,
+          "direction": "up"
+        },
+        {
+          "feature": "driver_podiums_last5",
+          "value": 2.0,
+          "shap": 0.20262283542030327,
+          "direction": "up"
+        }
+      ],
+      "top_down": [
+        {
+          "feature": "pre_race_driver_wins",
+          "value": 0.0,
+          "shap": -0.08445067057255641,
+          "direction": "down"
+        },
+        {
+          "feature": "pre_race_constructor_wins",
+          "value": 0.0,
+          "shap": -0.06744192872672794,
+          "direction": "down"
+        },
+        {
+          "feature": "constructor_no_prior_standing",
+          "value": 1.0,
+          "shap": -0.0036800638367790036,
+          "direction": "down"
+        }
+      ],
+      "lime": [
+        {
+          "rule": "grid <= 6.00",
+          "weight": 0.2618915229690782
+        },
+        {
+          "rule": "constructor_podiums_last5 > 2.00",
+          "weight": 0.05915766872335947
+        },
+        {
+          "rule": "driver_podiums_last5 > 1.00",
+          "weight": 0.045458600853945264
+        },
+        {
+          "rule": "pre_race_driver_wins <= 0.00",
+          "weight": -0.019887762773038054
+        },
+        {
+          "rule": "pre_race_constructor_wins <= 0.00",
+          "weight": -0.011088516091548165
+        },
+        {
+          "rule": "8.80 < driver_avg_finish_last5 <= 12.00",
+          "weight": -0.007772234307512487
+        }
+      ],
+      "global_importance": [
+        [
+          "grid",
+          1.3451832417676663
+        ],
+        [
+          "constructor_podiums_last5",
+          0.28717268583639677
+        ],
+        [
+          "driver_prev_races",
+          0.19343232892889406
+        ],
+        [
+          "driver_avg_finish_last5",
+          0.1605208329222528
+        ],
+        [
+          "pre_race_constructor_pos",
+          0.1499369180866951
+        ]
+      ],
+      "graph_facts": [
+        {
+          "template": "driver_circuit_stats",
+          "params": {
+            "driver_id": 830,
+            "circuit_id": 3,
+            "year_from": 1950,
+            "year_to": 2100,
+            "before_date": "2021-03-28"
+          },
+          "rows": [
+            {
+              "driver": "Max Verstappen",
+              "circuit": "Bahrain International Circuit",
+              "starts": 7,
+              "wins": 0,
+              "podiums": 1,
+              "avg_classified_finish": 4.0,
+              "best_finish": 2
+            }
+          ]
+        },
+        {
+          "template": "constructor_reliability",
+          "params": {
+            "constructor_id": 9,
+            "year_from": 2019,
+            "year_to": 2021,
+            "before_date": "2021-03-28"
+          },
+          "rows": [
+            {
+              "constructor": "Red Bull",
+              "year_from": 2019,
+              "year_to": 2021,
+              "entries": 76,
+              "finishes": 65,
+              "non_finishes": 11,
+              "non_finish_pct": 14.5
+            }
+          ]
+        }
+      ],
+      "race": {
+        "name": "Bahrain Grand Prix",
+        "year": 2021,
+        "date": "2021-03-28",
+        "circuit": "Bahrain International Circuit"
+      }
+    }
+  },
+  {
+    "id": "pred_03",
+    "driver_name": "Charles Leclerc",
+    "actual_podium": false,
+    "actual_finish": 5,
+    "payload": {
+      "probability": 0.3985594394839303,
+      "predicted_podium": true,
+      "threshold": 0.39823971524452445,
+      "features": {
+        "driver_no_prior_standing": 0.0,
+        "constructor_no_prior_standing": 0.0,
+        "grid": 5.0,
+        "pre_race_driver_pos": 2.0,
+        "pre_race_driver_wins": 1.0,
+        "pre_race_constructor_pos": 2.0,
+        "pre_race_constructor_wins": 2.0,
+        "driver_podiums_last5": 3.0,
+        "driver_avg_finish_last5": 6.0,
+        "constructor_podiums_last5": 4.0,
+        "driver_prev_races": 133.0
+      },
+      "base_probability": 0.02934564646118514,
+      "units": "log-odds of a podium",
+      "top_up": [
+        {
+          "feature": "grid",
+          "value": 5.0,
+          "shap": 1.1137243184883112,
+          "direction": "up"
+        },
+        {
+          "feature": "constructor_podiums_last5",
+          "value": 4.0,
+          "shap": 0.5380082921204069,
+          "direction": "up"
+        },
+        {
+          "feature": "pre_race_driver_pos",
+          "value": 2.0,
+          "shap": 0.32793071431520987,
+          "direction": "up"
+        }
+      ],
+      "top_down": [
+        {
+          "feature": "driver_no_prior_standing",
+          "value": 0.0,
+          "shap": -0.0024987175925236128,
+          "direction": "down"
+        }
+      ],
+      "lime": [
+        {
+          "rule": "grid <= 6.00",
+          "weight": 0.2789861896462605
+        },
+        {
+          "rule": "constructor_podiums_last5 > 2.00",
+          "weight": 0.057080602268527805
+        },
+        {
+          "rule": "pre_race_constructor_pos <= 3.00",
+          "weight": 0.03775638238477891
+        },
+        {
+          "rule": "driver_podiums_last5 > 1.00",
+          "weight": 0.037077586366209954
+        },
+        {
+          "rule": "pre_race_driver_pos <= 7.00",
+          "weight": 0.02311732749022087
+        },
+        {
+          "rule": "driver_avg_finish_last5 <= 8.80",
+          "weight": 0.0204372584618159
+        }
+      ],
+      "global_importance": [
+        [
+          "grid",
+          1.3451832417676663
+        ],
+        [
+          "constructor_podiums_last5",
+          0.28717268583639677
+        ],
+        [
+          "driver_prev_races",
+          0.19343232892889406
+        ],
+        [
+          "driver_avg_finish_last5",
+          0.1605208329222528
+        ],
+        [
+          "pre_race_constructor_pos",
+          0.1499369180866951
+        ]
+      ],
+      "graph_facts": [
+        {
+          "template": "driver_circuit_stats",
+          "params": {
+            "driver_id": 844,
+            "circuit_id": 4,
+            "year_from": 1950,
+            "year_to": 2100,
+            "before_date": "2024-06-23"
+          },
+          "rows": [
+            {
+              "driver": "Charles Leclerc",
+              "circuit": "Circuit de Barcelona-Catalunya",
+              "starts": 6,
+              "wins": 0,
+              "podiums": 0,
+              "avg_classified_finish": 7.5,
+              "best_finish": 4
+            }
+          ]
+        },
+        {
+          "template": "constructor_reliability",
+          "params": {
+            "constructor_id": 6,
+            "year_from": 2022,
+            "year_to": 2024,
+            "before_date": "2024-06-23"
+          },
+          "rows": [
+            {
+              "constructor": "Ferrari",
+              "year_from": 2022,
+              "year_to": 2024,
+              "entries": 106,
+              "finishes": 87,
+              "non_finishes": 19,
+              "non_finish_pct": 17.9
+            }
+          ]
+        }
+      ],
+      "race": {
+        "name": "Spanish Grand Prix",
+        "year": 2024,
+        "date": "2024-06-23",
+        "circuit": "Circuit de Barcelona-Catalunya"
+      }
+    }
+  },
+  {
+    "id": "pred_04",
+    "driver_name": "Nicholas Latifi",
+    "actual_podium": false,
+    "actual_finish": 18,
+    "payload": {
+      "probability": 0.0012693356117580844,
+      "predicted_podium": false,
+      "threshold": 0.39823971524452445,
+      "features": {
+        "driver_no_prior_standing": 0.0,
+        "constructor_no_prior_standing": 0.0,
+        "grid": 19.0,
+        "pre_race_driver_pos": 19.0,
+        "pre_race_driver_wins": 0.0,
+        "pre_race_constructor_pos": 10.0,
+        "pre_race_constructor_wins": 0.0,
+        "driver_podiums_last5": 0.0,
+        "driver_avg_finish_last5": 16.2,
+        "constructor_podiums_last5": 0.0,
+        "driver_prev_races": 5.0
+      },
+      "base_probability": 0.02934564646118514,
+      "units": "log-odds of a podium",
+      "top_up": [
+        {
+          "feature": "driver_no_prior_standing",
+          "value": 0.0,
+          "shap": 0.0021253541039007386,
+          "direction": "up"
+        },
+        {
+          "feature": "constructor_no_prior_standing",
+          "value": 0.0,
+          "shap": 0.00024191809534317897,
+          "direction": "up"
+        }
+      ],
+      "top_down": [
+        {
+          "feature": "grid",
+          "value": 19.0,
+          "shap": -2.238189987356016,
+          "direction": "down"
+        },
+        {
+          "feature": "driver_avg_finish_last5",
+          "value": 16.2,
+          "shap": -0.2395361414368351,
+          "direction": "down"
+        },
+        {
+          "feature": "driver_prev_races",
+          "value": 5.0,
+          "shap": -0.2101835459859051,
+          "direction": "down"
+        }
+      ],
+      "lime": [
+        {
+          "rule": "grid > 17.00",
+          "weight": -0.12365480560805615
+        },
+        {
+          "rule": "constructor_podiums_last5 <= 0.00",
+          "weight": -0.036234414745573165
+        },
+        {
+          "rule": "constructor_no_prior_standing <= 0.00",
+          "weight": 0.02258527027853934
+        },
+        {
+          "rule": "pre_race_constructor_wins <= 0.00",
+          "weight": -0.020979300167011963
+        },
+        {
+          "rule": "6.00 < pre_race_constructor_pos <= 10.00",
+          "weight": -0.020400191397314825
+        },
+        {
+          "rule": "driver_podiums_last5 <= 0.00",
+          "weight": -0.016748218928431702
+        }
+      ],
+      "global_importance": [
+        [
+          "grid",
+          1.3451832417676663
+        ],
+        [
+          "constructor_podiums_last5",
+          0.28717268583639677
+        ],
+        [
+          "driver_prev_races",
+          0.19343232892889406
+        ],
+        [
+          "driver_avg_finish_last5",
+          0.1605208329222528
+        ],
+        [
+          "pre_race_constructor_pos",
+          0.1499369180866951
+        ]
+      ],
+      "graph_facts": [
+        {
+          "template": "constructor_reliability",
+          "params": {
+            "constructor_id": 3,
+            "year_from": 2018,
+            "year_to": 2020,
+            "before_date": "2020-08-16"
+          },
+          "rows": [
+            {
+              "constructor": "Williams",
+              "year_from": 2018,
+              "year_to": 2020,
+              "entries": 94,
+              "finishes": 83,
+              "non_finishes": 11,
+              "non_finish_pct": 11.7
+            }
+          ]
+        }
+      ],
+      "race": {
+        "name": "Spanish Grand Prix",
+        "year": 2020,
+        "date": "2020-08-16",
+        "circuit": "Circuit de Barcelona-Catalunya"
+      }
+    }
+  },
+  {
+    "id": "pred_05",
+    "driver_name": "Yuki Tsunoda",
+    "actual_podium": false,
+    "actual_finish": 9,
+    "payload": {
+      "probability": 0.019432218129415705,
+      "predicted_podium": false,
+      "threshold": 0.39823971524452445,
+      "features": {
+        "driver_no_prior_standing": 0.0,
+        "constructor_no_prior_standing": 0.0,
+        "grid": 10.0,
+        "pre_race_driver_pos": 14.0,
+        "pre_race_driver_wins": 0.0,
+        "pre_race_constructor_pos": 6.0,
+        "pre_race_constructor_wins": 0.0,
+        "driver_podiums_last5": 0.0,
+        "driver_avg_finish_last5": 14.2,
+        "constructor_podiums_last5": 0.0,
+        "driver_prev_races": 15.0
+      },
+      "base_probability": 0.02934564646118514,
+      "units": "log-odds of a podium",
+      "top_up": [
+        {
+          "feature": "grid",
+          "value": 10.0,
+          "shap": 0.40727297618177655,
+          "direction": "up"
+        },
+        {
+          "feature": "driver_no_prior_standing",
+          "value": 0.0,
+          "shap": 0.004099022553964312,
+          "direction": "up"
+        },
+        {
+          "feature": "constructor_no_prior_standing",
+          "value": 0.0,
+          "shap": 0.0010352976113450322,
+          "direction": "up"
+        }
+      ],
+      "top_down": [
+        {
+          "feature": "driver_prev_races",
+          "value": 15.0,
+          "shap": -0.24346365082869806,
+          "direction": "down"
+        },
+        {
+          "feature": "constructor_podiums_last5",
+          "value": 0.0,
+          "shap": -0.21265893904068905,
+          "direction": "down"
+        },
+        {
+          "feature": "pre_race_constructor_pos",
+          "value": 6.0,
+          "shap": -0.15066040510241013,
+          "direction": "down"
+        }
+      ],
+      "lime": [
+        {
+          "rule": "6.00 < grid <= 12.00",
+          "weight": -0.051647223069048245
+        },
+        {
+          "rule": "constructor_podiums_last5 <= 0.00",
+          "weight": -0.038543593764572795
+        },
+        {
+          "rule": "driver_podiums_last5 <= 0.00",
+          "weight": -0.02115206542619328
+        },
+        {
+          "rule": "3.00 < pre_race_constructor_pos <= 6.00",
+          "weight": -0.014978368642216053
+        },
+        {
+          "rule": "pre_race_driver_wins <= 0.00",
+          "weight": -0.01434951340362939
+        },
+        {
+          "rule": "13.00 < pre_race_driver_pos <= 20.00",
+          "weight": -0.013138437465741693
+        }
+      ],
+      "global_importance": [
+        [
+          "grid",
+          1.3451832417676663
+        ],
+        [
+          "constructor_podiums_last5",
+          0.28717268583639677
+        ],
+        [
+          "driver_prev_races",
+          0.19343232892889406
+        ],
+        [
+          "driver_avg_finish_last5",
+          0.1605208329222528
+        ],
+        [
+          "pre_race_constructor_pos",
+          0.1499369180866951
+        ]
+      ],
+      "graph_facts": [
+        {
+          "template": "constructor_reliability",
+          "params": {
+            "constructor_id": 213,
+            "year_from": 2019,
+            "year_to": 2021,
+            "before_date": "2021-10-24"
+          },
+          "rows": [
+            {
+              "constructor": "AlphaTauri",
+              "year_from": 2019,
+              "year_to": 2021,
+              "entries": 66,
+              "finishes": 55,
+              "non_finishes": 11,
+              "non_finish_pct": 16.7
+            }
+          ]
+        }
+      ],
+      "race": {
+        "name": "United States Grand Prix",
+        "year": 2021,
+        "date": "2021-10-24",
+        "circuit": "Circuit of the Americas"
+      }
+    }
+  },
+  {
+    "id": "pred_06",
+    "driver_name": "Lewis Hamilton",
+    "actual_podium": true,
+    "actual_finish": 1,
+    "payload": {
+      "probability": 0.3962758599473465,
+      "predicted_podium": false,
+      "threshold": 0.39823971524452445,
+      "features": {
+        "driver_no_prior_standing": 0.0,
+        "constructor_no_prior_standing": 0.0,
+        "grid": 2.0,
+        "pre_race_driver_pos": 8.0,
+        "pre_race_driver_wins": 0.0,
+        "pre_race_constructor_pos": 4.0,
+        "pre_race_constructor_wins": 1.0,
+        "driver_podiums_last5": 1.0,
+        "driver_avg_finish_last5": 4.8,
+        "constructor_podiums_last5": 3.0,
+        "driver_prev_races": 343.0
+      },
+      "base_probability": 0.02934564646118514,
+      "units": "log-odds of a podium",
+      "top_up": [
+        {
+          "feature": "grid",
+          "value": 2.0,
+          "shap": 2.922170705555483,
+          "direction": "up"
+        },
+        {
+          "feature": "constructor_podiums_last5",
+          "value": 3.0,
+          "shap": 0.3426851229715664,
+          "direction": "up"
+        },
+        {
+          "feature": "driver_avg_finish_last5",
+          "value": 4.8,
+          "shap": 0.2893059421650378,
+          "direction": "up"
+        }
+      ],
+      "top_down": [
+        {
+          "feature": "driver_prev_races",
+          "value": 343.0,
+          "shap": -0.277030288710236,
+          "direction": "down"
+        },
+        {
+          "feature": "pre_race_driver_wins",
+          "value": 0.0,
+          "shap": -0.13149654926272586,
+          "direction": "down"
+        },
+        {
+          "feature": "pre_race_driver_pos",
+          "value": 8.0,
+          "shap": -0.1245985578181087,
+          "direction": "down"
+        }
+      ],
+      "lime": [
+        {
+          "rule": "grid <= 6.00",
+          "weight": 0.2655154244403384
+        },
+        {
+          "rule": "constructor_podiums_last5 > 2.00",
+          "weight": 0.051788844025071626
+        },
+        {
+          "rule": "pre_race_driver_wins <= 0.00",
+          "weight": -0.023624651962790958
+        },
+        {
+          "rule": "7.00 < pre_race_driver_pos <= 13.00",
+          "weight": -0.018464548030686367
+        },
+        {
+          "rule": "pre_race_constructor_wins > 0.00",
+          "weight": 0.017106955555835777
+        },
+        {
+          "rule": "driver_avg_finish_last5 <= 8.80",
+          "weight": 0.014988286942974246
+        }
+      ],
+      "global_importance": [
+        [
+          "grid",
+          1.3451832417676663
+        ],
+        [
+          "constructor_podiums_last5",
+          0.28717268583639677
+        ],
+        [
+          "driver_prev_races",
+          0.19343232892889406
+        ],
+        [
+          "driver_avg_finish_last5",
+          0.1605208329222528
+        ],
+        [
+          "pre_race_constructor_pos",
+          0.1499369180866951
+        ]
+      ],
+      "graph_facts": [
+        {
+          "template": "driver_circuit_stats",
+          "params": {
+            "driver_id": 1,
+            "circuit_id": 9,
+            "year_from": 1950,
+            "year_to": 2100,
+            "before_date": "2024-07-07"
+          },
+          "rows": [
+            {
+              "driver": "Lewis Hamilton",
+              "circuit": "Silverstone Circuit",
+              "starts": 18,
+              "wins": 8,
+              "podiums": 14,
+              "avg_classified_finish": 3.055555555555556,
+              "best_finish": 1
+            }
+          ]
+        },
+        {
+          "template": "constructor_reliability",
+          "params": {
+            "constructor_id": 131,
+            "year_from": 2022,
+            "year_to": 2024,
+            "before_date": "2024-07-07"
+          },
+          "rows": [
+            {
+              "constructor": "Mercedes",
+              "year_from": 2022,
+              "year_to": 2024,
+              "entries": 110,
+              "finishes": 99,
+              "non_finishes": 11,
+              "non_finish_pct": 10.0
+            }
+          ]
+        }
+      ],
+      "race": {
+        "name": "British Grand Prix",
+        "year": 2024,
+        "date": "2024-07-07",
+        "circuit": "Silverstone Circuit"
+      }
+    }
+  }
+]
