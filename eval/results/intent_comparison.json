@@ -1,0 +1,70 @@
+[
+ {
+  "method": "rules",
+  "set": "labelled",
+  "accuracy": 1.0,
+  "correct": 60,
+  "total": 60,
+  "ms_per_question": 0.2,
+  "mistakes": []
+ },
+ {
+  "method": "rules",
+  "set": "holdout",
+  "accuracy": 0.7666666666666667,
+  "correct": 23,
+  "total": 30,
+  "ms_per_question": 0.16,
+  "mistakes": [
+   [
+    "H07",
+    "Webber or Vettel, who finished higher more often at Red Bull?",
+    "head_to_head",
+    "(rephrase)",
+    0.0
+   ],
+   [
+    "H09",
+    "Who won the internal battle between Ricciardo and Verstappen?",
+    "head_to_head",
+    "race_circuit_facts",
+    0.417
+   ],
+   [
+    "H10",
+    "Who crossed the line first at the 2017 Azerbaijan Grand Prix?",
+    "race_circuit_facts",
+    "(rephrase)",
+    0.0
+   ],
+   [
+    "H17",
+    "Typical number of stops each driver made across 2016?",
+    "pit_stops",
+    "(rephrase)",
+    0.0
+   ],
+   [
+    "H20",
+    "How many racers took part in the 1982 season?",
+    "season_history",
+    "(rephrase)",
+    0.0
+   ],
+   [
+    "H22",
+    "Which nation does Zhou Guanyu represent?",
+    "driver_records",
+    "(rephrase)",
+    0.0
+   ],
+   [
+    "H23",
+    "Who has won Monaco more than anybody else?",
+    "driver_records",
+    "(rephrase)",
+    0.0
+   ]
+  ]
+ }
+]

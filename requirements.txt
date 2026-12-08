@@ -13,3 +13,6 @@ matplotlib
 lime
 
 # Add here when chosen: the LLM provider client(s) and, if used, the embedding library.
+
+# Member 1: embedding intent classifier (nlu/embedding.py)
+sentence-transformers

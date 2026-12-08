@@ -1,0 +1,41 @@
+[
+ {"id": "H01", "intent": "driver_performance", "question": "What was Sergio Perez's victory count in 2023?"},
+ {"id": "H02", "intent": "driver_performance", "question": "Give me Esteban Ocon's best ever result at the Hungaroring."},
+ {"id": "H03", "intent": "driver_performance", "question": "Did Lance Stroll collect any podium finishes during 2023?"},
+
+ {"id": "H04", "intent": "constructor_performance", "question": "How frequently did Haas cars retire in 2019?"},
+ {"id": "H05", "intent": "constructor_performance", "question": "Show the season by season points of Williams between 2000 and 2005."},
+ {"id": "H06", "intent": "constructor_performance", "question": "Did the Renault cars break down a lot in 2009?"},
+
+ {"id": "H07", "intent": "head_to_head", "question": "Webber or Vettel, who finished higher more often at Red Bull?"},
+ {"id": "H08", "intent": "head_to_head", "question": "Measure Fernando Alonso against Lance Stroll at Aston Martin."},
+ {"id": "H09", "intent": "head_to_head", "question": "Who won the internal battle between Ricciardo and Verstappen?"},
+
+ {"id": "H10", "intent": "race_circuit_facts", "question": "Who crossed the line first at the 2017 Azerbaijan Grand Prix?"},
+ {"id": "H11", "intent": "race_circuit_facts", "question": "What country hosts the Losail circuit?"},
+ {"id": "H12", "intent": "race_circuit_facts", "question": "How many Grands Prix have taken place at Suzuka so far?"},
+
+ {"id": "H13", "intent": "qualifying_grid", "question": "How many times did Lewis Hamilton qualify fastest in 2015?"},
+ {"id": "H14", "intent": "qualifying_grid", "question": "Which driver overtook the most cars from his grid slot at Interlagos 2019?"},
+ {"id": "H15", "intent": "qualifying_grid", "question": "How many final-session qualifying appearances did Norris have in 2020?"},
+
+ {"id": "H16", "intent": "pit_stops", "question": "Who had the fastest service in the pits at the 2019 Brazilian Grand Prix?"},
+ {"id": "H17", "intent": "pit_stops", "question": "Typical number of stops each driver made across 2016?"},
+ {"id": "H18", "intent": "pit_stops", "question": "What was the quickest pit stop duration at the 2024 Monaco Grand Prix?"},
+
+ {"id": "H19", "intent": "season_history", "question": "Which driver became world champion in 2009?"},
+ {"id": "H20", "intent": "season_history", "question": "How many racers took part in the 1982 season?"},
+ {"id": "H21", "intent": "season_history", "question": "Which drivers swapped teams between 2023 and 2024?"},
+
+ {"id": "H22", "intent": "driver_records", "question": "Which nation does Zhou Guanyu represent?"},
+ {"id": "H23", "intent": "driver_records", "question": "Who has won Monaco more than anybody else?"},
+ {"id": "H24", "intent": "driver_records", "question": "How young was the youngest driver ever to win a Grand Prix?"},
+
+ {"id": "H25", "intent": "podium_prediction", "question": "Can you estimate if Piastri reaches the top three at the 2024 Azerbaijan Grand Prix from grid 2?"},
+ {"id": "H26", "intent": "podium_prediction", "question": "What podium probability does the model give Hamilton at the 2024 British Grand Prix?"},
+ {"id": "H27", "intent": "podium_prediction", "question": "Predict Gasly's chances of a top-three finish in Monaco 2024."},
+
+ {"id": "H28", "intent": "out_of_scope", "question": "What is the best laptop for programming?"},
+ {"id": "H29", "intent": "out_of_scope", "question": "Which tyres did Verstappen start the 2023 Dutch Grand Prix on?"},
+ {"id": "H30", "intent": "out_of_scope", "question": "How much is Lewis Hamilton paid by Ferrari?"}
+]

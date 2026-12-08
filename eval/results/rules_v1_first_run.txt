@@ -1,0 +1,40 @@
+Labelled set: 60 questions, 10 intents. Closest question to an example: 0.43 word overlap.
+
+=== rules: accuracy 36/60 = 60.0%   (0.2 ms per question)
+                 driver_p construc      h2h race_fac    quali pit_stop   season  records   podium      OOS (rephras
+driver_perf             3        .        .        2        .        .        .        .        .        .        1
+constructor_perf        .        4        .        .        .        .        .        .        .        .        2
+h2h                     .        .        2        .        .        .        .        .        .        .        4
+race_facts              2        .        .        3        .        .        1        .        .        .        .
+quali                   2        .        .        .        4        .        .        .        .        .        .
+pit_stops               .        .        .        .        .        3        .        .        .        .        3
+season                  2        .        .        .        .        .        4        .        .        .        .
+records                 .        .        .        .        .        .        .        4        .        .        2
+podium                  .        .        .        1        .        .        .        .        4        .        .
+OOS                     .        .        .        .        1        .        1        .        .        5        .
+  MISS L03: 'Count Charles Leclerc's top-three results at Monza.'  true=driver_performance  predicted=race_circuit_facts  score=0.545
+  MISS L04: 'On average where did Nico Hulkenberg finish at the Hungaroring?'  true=driver_performance  predicted=(rephrase)  score=0.0
+  MISS L05: 'In 2018, how many Grands Prix did Kimi Raikkonen start?'  true=driver_performance  predicted=race_circuit_facts  score=0.5
+  MISS L07: 'From 2015 to 2019, how often did Toro Rosso cars fail to see the chequered flag?'  true=constructor_performance  predicted=(rephrase)  score=0.0
+  MISS L11: 'Was Force India a dependable team in 2016?'  true=constructor_performance  predicted=(rephrase)  score=0.0
+  MISS L13: 'Between Max Verstappen and Daniel Ricciardo, who had the upper hand at Red Bull?'  true=head_to_head  predicted=(rephrase)  score=0.0
+  MISS L14: 'Rosberg or Hamilton: who came out ahead more often in 2016?'  true=head_to_head  predicted=(rephrase)  score=0.0
+  MISS L16: 'Did Gasly outscore Ocon when both drove for Alpine?'  true=head_to_head  predicted=(rephrase)  score=0.0
+  MISS L18: 'How often did Button finish in front of Lewis Hamilton when they shared a garage?'  true=head_to_head  predicted=(rephrase)  score=0.0
+  MISS L19: 'Which driver took victory at the 2021 Dutch Grand Prix?'  true=race_circuit_facts  predicted=driver_performance  score=1.0
+  MISS L22: 'How many times has Zandvoort staged a world championship race?'  true=race_circuit_facts  predicted=season_history  score=1.0
+  MISS L24: 'Who stood on the podium at Imola in 2005?'  true=race_circuit_facts  predicted=driver_performance  score=1.0
+  MISS L25: 'How many times did Charles Leclerc start from the front of the grid in 2019?'  true=qualifying_grid  predicted=driver_performance  score=0.625
+  MISS L27: 'Who recovered the most positions between the start and the flag at Hockenheim in 2019?'  true=qualifying_grid  predicted=driver_performance  score=1.0
+  MISS L31: 'Which crew serviced its car quickest at the 2022 Italian Grand Prix?'  true=pit_stops  predicted=(rephrase)  score=0.0
+  MISS L32: 'Mean number of pit visits per driver during 2017?'  true=pit_stops  predicted=(rephrase)  score=0.0
+  MISS L36: 'Over the 2013 season, how often did a driver pit per race on average?'  true=pit_stops  predicted=(rephrase)  score=0.0
+  MISS L38: 'Which driver topped the points table in 1998?'  true=season_history  predicted=driver_performance  score=1.0
+  MISS L41: 'Who ended 2003 with the highest points total?'  true=season_history  predicted=driver_performance  score=1.0
+  MISS L43: 'Where does Valtteri Bottas come from?'  true=driver_records  predicted=(rephrase)  score=0.0
+  MISS L45: 'Which number does Max Verstappen race with?'  true=driver_records  predicted=(rephrase)  score=0.0
+  MISS L49: 'What is the chance Lando Norris ends up in the top 3 at the 2024 Dutch Grand Prix?'  true=podium_prediction  predicted=race_circuit_facts  score=1.0
+  MISS L57: 'What was Hamilton's sector 2 time in Monaco qualifying 2019?'  true=out_of_scope  predicted=qualifying_grid  score=1.0
+  MISS L59: 'Which team is going to be champion in 2027?'  true=out_of_scope  predicted=season_history  score=1.0
+
+Saved confusion matrices (CSV/PNG) and intent_comparison.json to /home/claude/m1/eval/results
