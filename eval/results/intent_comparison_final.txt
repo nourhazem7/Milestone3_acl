@@ -1,0 +1,13 @@
+FINAL intent comparison - Member 1's laptop, 8 Dec 2026 (python -m eval.eval_intents)
+Deployed: RULES (nlu/intent.py DEPLOYED = "rules"). Hybrid = evaluated improvement, not deployed.
+
+                 labelled (60)      held-out (30)   held-out wrong   held-out rephrase   ms/question
+  rules          60/60 = 100.0%*    23/30 = 76.7%   1 (H09)          6                   0.3
+  embedding      54/60 =  90.0%     24/30 = 80.0%   5                1                   9.1
+  hybrid         60/60 = 100.0%*    27/30 = 90.0%   2 (H09, H23)     1 (H20)             1.7
+  * the rules were improved on the labelled set (v1: 60.0%)
+
+Hybrid = rules first; the embedding only when the rules answer "rephrase".
+Of the rules' 6 rephrase cases on the held-out set, the embedding answered 4 correctly (H07, H10, H17, H22),
+1 wrongly (H23 -> race_circuit_facts) and 1 still rephrase (H20).
+Caveat: the hybrid was designed after looking at held-out errors, so its held-out score is optimistic.

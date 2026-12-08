@@ -144,6 +144,8 @@ def main():
             print(f"\nEmbedding classifier skipped ({err}). Install: pip install sentence-transformers")
         else:
             methods.append(("embedding", classify_embedding))
+            from nlu.hybrid import classify_hybrid               # evaluated improvement, not deployed
+            methods.append(("hybrid", classify_hybrid))
     results = []
     for name, fn in methods:
         results.append(evaluate(name, fn, items))

@@ -5,7 +5,7 @@
   "accuracy": 1.0,
   "correct": 60,
   "total": 60,
-  "ms_per_question": 0.2,
+  "ms_per_question": 0.08,
   "mistakes": []
  },
  {
@@ -14,7 +14,7 @@
   "accuracy": 0.9,
   "correct": 54,
   "total": 60,
-  "ms_per_question": 8.95,
+  "ms_per_question": 8.97,
   "mistakes": [
    [
     "L03",
@@ -61,12 +61,21 @@
   ]
  },
  {
+  "method": "hybrid",
+  "set": "labelled",
+  "accuracy": 1.0,
+  "correct": 60,
+  "total": 60,
+  "ms_per_question": 0.25,
+  "mistakes": []
+ },
+ {
   "method": "rules",
   "set": "holdout",
   "accuracy": 0.7666666666666667,
   "correct": 23,
   "total": 30,
-  "ms_per_question": 0.2,
+  "ms_per_question": 0.3,
   "mistakes": [
    [
     "H07",
@@ -125,7 +134,7 @@
   "accuracy": 0.8,
   "correct": 24,
   "total": 30,
-  "ms_per_question": 8.16,
+  "ms_per_question": 9.14,
   "mistakes": [
    [
     "H02",
@@ -154,6 +163,37 @@
     "qualifying_grid",
     "driver_records",
     0.776
+   ],
+   [
+    "H20",
+    "How many racers took part in the 1982 season?",
+    "season_history",
+    "(rephrase)",
+    0.794
+   ],
+   [
+    "H23",
+    "Who has won Monaco more than anybody else?",
+    "driver_records",
+    "race_circuit_facts",
+    0.805
+   ]
+  ]
+ },
+ {
+  "method": "hybrid",
+  "set": "holdout",
+  "accuracy": 0.9,
+  "correct": 27,
+  "total": 30,
+  "ms_per_question": 1.67,
+  "mistakes": [
+   [
+    "H09",
+    "Who won the internal battle between Ricciardo and Verstappen?",
+    "head_to_head",
+    "race_circuit_facts",
+    0.417
    ],
    [
     "H20",

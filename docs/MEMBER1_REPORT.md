@@ -58,13 +58,15 @@ question and any example is 0.50 (labelled) and 0.53 (held-out). The limit is 0.
 
 ## 4. Intent comparison (same labelled set; held-out set as the fair test)
 
-| | Rule-based | Embedding |
-|---|---|---|
-| Labelled set accuracy | 60/60 = **100%** (improved on this set: v1 scored 60.0%) | 54/60 = **90.0%** (never tuned on this set) |
-| Held-out accuracy | 23/30 = **76.7%** | 24/30 = **80.0%** |
-| Held-out: wrong intent | **1** | **5** |
-| Held-out: asked to rephrase | 6 | 1 |
-| Time per question | 0.4 ms | 8 ms |
+| | Rule-based (deployed) | Embedding | Hybrid (tested, not deployed) |
+|---|---|---|---|
+| Labelled set accuracy | 60/60 = **100%** (improved on this set: v1 scored 60.0%) | 54/60 = **90.0%** (never tuned on this set) | 60/60 = 100% |
+| Held-out accuracy | 23/30 = **76.7%** | 24/30 = **80.0%** | 27/30 = 90.0% |
+| Held-out: wrong intent | **1** | **5** | 2 |
+| Held-out: asked to rephrase | 6 | 1 | 1 |
+| Time per question | 0.3 ms | 9 ms | 1.7 ms |
+
+Full run: `eval/results/intent_comparison_final.txt`.
 
 Confusion matrices: `eval/results/confusion_rules.png`, `confusion_embedding.png`,
 `confusion_rules_holdout.png` and `confusion_embedding_holdout.png`.
@@ -137,9 +139,13 @@ Matching is done longest phrase first ("Red Bull Ring" is a circuit before "Red 
   racers took part"). They ask the user to rephrase rather than guess.
 - **Embedding:** keyword look-alikes mislead it. "Podium finishes" was read as `podium_prediction`, "qualify
   fastest" as `driver_performance`, and "best ever result at <circuit>" as `driver_records`.
-- **Possible improvement:** rules first, then the embedding only when the rules are unsure. On the held-out
-  set this would answer 4 of the rules' 6 rephrase cases correctly (about 27/30) with 2 wrong answers. It is
-  not deployed, because the brief asks for one approach to be justified.
+- **Tested improvement, not deployed:** `nlu/hybrid.py` asks the rules first and the embedding only when
+  the rules are unsure.
+  - **Result:** 27/30 = 90.0% on the held-out set, with 2 wrong answers. Of the rules' 6 rephrase cases,
+    the embedding answered 4 correctly, 1 wrongly and left 1 as rephrase.
+  - **Why it is not deployed:** the brief asks for one approach to be justified, and the combination would
+    make the app depend on PyTorch at runtime.
+  - **Caveat:** the idea came from looking at held-out errors, so its held-out score is optimistic.
 - **Entities:** no spelling-mistake matching ("Verstapen" is not found, so the app asks for the driver).
   Forenames alone are not names, except the "Lewis"-type case. Relative dates ("last season") are not
   understood.
