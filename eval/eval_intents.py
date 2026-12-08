@@ -122,6 +122,10 @@ def main():
 
     items = json.load(open(os.path.join(ROOT, "eval", "intent_labelled_set.json"), encoding="utf-8"))
     problems, worst = check_labelled_set(items)
+    hold = json.load(open(os.path.join(ROOT, "eval", "intent_holdout_set.json"), encoding="utf-8"))
+    hp, hworst = check_labelled_set(hold)
+    problems += [p for p in hp if p.startswith("too close")]
+    print(f"Held-out set: {len(hold)} questions. Closest question to an example: {hworst[0]:.2f} word overlap.")
     print(f"Labelled set: {len(items)} questions, {len(INTENTS)} intents. "
           f"Closest question to an example: {worst[0]:.2f} word overlap.")
     for p in problems:

@@ -1,0 +1,26 @@
+SECOND embedding calibration (after the fix) - run on Member 1's laptop, 8 Dec 2026
+Setup: 20 example phrasings per intent (200), entity masking ON, all-MiniLM-L6-v2.
+Leave-one-out on the examples + 12 off-topic control messages without out-of-scope keywords.
+
+Best-intent score of genuine F1 examples : min 0.24, 5th pct 0.56, median 0.83
+Best-intent score of off-topic controls  : min 0.14, median 0.24, max 0.45
+
+min_score  margin  correct  wrong  rephrase  off-topic stopped
+     0.40    0.01      170      9        21           11/12
+     0.45    0.01      170      9        21           12/12
+     0.50    0.01      170      9        21           12/12   <- chosen
+     0.50    0.02      165      7        28           12/12
+     0.50    0.03      162      6        32           12/12
+     0.50    0.05      153      4        43           12/12
+     0.60    0.01      168      9        23           12/12
+     0.70    0.01      163      9        28           12/12
+     0.75    0.01      158      6        36           12/12
+(full grid: 8 minimum scores x 4 margins)
+
+Chosen: MIN_SCORE = 0.50 (middle of the gap between off-topic max 0.45 and the F1 5th percentile 0.56;
+        same F1 results as 0.45 but more room on both sides), MARGIN = 0.01 (the brief requires a margin;
+        0.01 keeps 85% correct with 4.5% wrong).
+Masking OFF vs ON at the same margin (first v2 run): 166/16/18 vs 165/18/17 at margin 0.02 - about equal on
+the examples; masking is kept because real users name any of 861 drivers, not the famous ones in the examples.
+
+Before -> after (leave-one-out, best setting): 48/100 correct (v1) -> 170/200 = 85% correct (v2).

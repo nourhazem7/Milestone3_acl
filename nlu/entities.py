@@ -217,3 +217,57 @@ def extract(message, intent=None):
             slots["race_name"] = names[0]
 
     return Extraction(slots=slots, labels=labels, ambiguous=ambiguous, features=_features(message))
+
+
+# ---------------------------------------------------------------------------- masking (for the embedding classifier)
+_PLACEHOLDER = {"race": "[RACE]", "driver": "[DRIVER]", "surname": "[DRIVER]", "circuit": "[CIRCUIT]",
+                "constructor": "[TEAM]"}
+
+
+def mask(message):
+    """Replace names and years with placeholders, using the same matching as extract():
+    'How many points did Norris score in 2021?' -> 'How many points did [DRIVER] score in [YEAR]?'
+    The embedding classifier compares question TYPES, so names and years are noise for it."""
+    text = message or ""
+    toks = _tokens(text)
+    spans = []
+    for pos, phrase, entries, raw, start in _find_mentions(toks):
+        kinds = {e["kind"] for e in entries}
+        n = len(phrase.split())
+        last = toks[min(pos + n - 1, len(toks) - 1)]
+        end = last[2] + len(last[1])
+        if "race" in kinds:
+            kind = "race"
+        elif "driver" in kinds:
+            kind = "driver"
+        elif "circuit" in kinds:
+            kind = "circuit"
+        elif "constructor" in kinds and "surname" in kinds:
+            kind = "constructor" if _team_or_driver(entries, phrase, None) == "team" else "driver"
+        else:
+            kind = "constructor" if "constructor" in kinds else "driver"
+        spans.append((start, end, _PLACEHOLDER[kind]))
+    for start, end, ph in sorted(spans, reverse=True):
+        text = text[:start] + ph + text[end:]
+    text = re.sub(r"\b(19[5-9]\d|20[0-4]\d)s?\b", "[YEAR]", text)
+    return re.sub(r"\[RACE\]\s+(Grand Prix|GP)\b", "[RACE]", text, flags=re.I)
+
+
+# ---------------------------------------------------------------------------- follow-up form
+_FOLLOW_CUE = re.compile(r"^\s*(and|but|also|then|now|ok(ay)?|so|what about|how about|same for|same but|"
+                         r"what if|for|in|at|with)\b", re.I)
+_STOP = {"a", "an", "the", "and", "or", "but", "of", "in", "on", "at", "for", "to", "from", "with", "by", "about",
+         "what", "which", "who", "how", "when", "where", "did", "does", "do", "is", "was", "were", "are", "be",
+         "his", "her", "he", "she", "him", "it", "its", "that", "this", "then", "there", "same", "also", "ok",
+         "okay", "please", "me", "now", "so", "one", "s", "season", "year", "instead"}
+
+
+def looks_like_follow_up(message):
+    """A follow-up adds or swaps an entity in the previous question: it starts with a cue
+    ("And in 2020?", "What about Norris?") or has almost no words besides names and years ("2021?").
+    A full question that merely names someone ("Webber or Vettel, who finished higher?") is NOT one."""
+    if _FOLLOW_CUE.search(message or ""):
+        return True
+    placeholders = {"driver", "team", "circuit", "race", "year"}      # [DRIVER], [YEAR], ... after masking
+    content = [w for w in re.findall(r"[a-z]+", mask(message).lower()) if w not in _STOP and w not in placeholders]
+    return len(content) <= 1

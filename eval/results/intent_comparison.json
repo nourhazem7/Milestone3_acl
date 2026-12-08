@@ -9,12 +9,64 @@
   "mistakes": []
  },
  {
+  "method": "embedding",
+  "set": "labelled",
+  "accuracy": 0.9,
+  "correct": 54,
+  "total": 60,
+  "ms_per_question": 8.95,
+  "mistakes": [
+   [
+    "L03",
+    "Count Charles Leclerc's top-three results at Monza.",
+    "driver_performance",
+    "driver_records",
+    0.755
+   ],
+   [
+    "L05",
+    "In 2018, how many Grands Prix did Kimi Raikkonen start?",
+    "driver_performance",
+    "race_circuit_facts",
+    0.78
+   ],
+   [
+    "L14",
+    "Rosberg or Hamilton: who came out ahead more often in 2016?",
+    "head_to_head",
+    "(rephrase)",
+    0.814
+   ],
+   [
+    "L25",
+    "How many times did Charles Leclerc start from the front of the grid in 2019?",
+    "qualifying_grid",
+    "(rephrase)",
+    0.812
+   ],
+   [
+    "L29",
+    "Who made up the most spots from his starting slot at the 2023 Canadian race?",
+    "qualifying_grid",
+    "race_circuit_facts",
+    0.687
+   ],
+   [
+    "L31",
+    "Which crew serviced its car quickest at the 2022 Italian Grand Prix?",
+    "pit_stops",
+    "(rephrase)",
+    0.682
+   ]
+  ]
+ },
+ {
   "method": "rules",
   "set": "holdout",
   "accuracy": 0.7666666666666667,
   "correct": 23,
   "total": 30,
-  "ms_per_question": 0.16,
+  "ms_per_question": 0.2,
   "mistakes": [
    [
     "H07",
@@ -64,6 +116,58 @@
     "driver_records",
     "(rephrase)",
     0.0
+   ]
+  ]
+ },
+ {
+  "method": "embedding",
+  "set": "holdout",
+  "accuracy": 0.8,
+  "correct": 24,
+  "total": 30,
+  "ms_per_question": 8.16,
+  "mistakes": [
+   [
+    "H02",
+    "Give me Esteban Ocon's best ever result at the Hungaroring.",
+    "driver_performance",
+    "driver_records",
+    0.764
+   ],
+   [
+    "H03",
+    "Did Lance Stroll collect any podium finishes during 2023?",
+    "driver_performance",
+    "podium_prediction",
+    0.793
+   ],
+   [
+    "H13",
+    "How many times did Lewis Hamilton qualify fastest in 2015?",
+    "qualifying_grid",
+    "driver_performance",
+    0.809
+   ],
+   [
+    "H14",
+    "Which driver overtook the most cars from his grid slot at Interlagos 2019?",
+    "qualifying_grid",
+    "driver_records",
+    0.776
+   ],
+   [
+    "H20",
+    "How many racers took part in the 1982 season?",
+    "season_history",
+    "(rephrase)",
+    0.794
+   ],
+   [
+    "H23",
+    "Who has won Monaco more than anybody else?",
+    "driver_records",
+    "race_circuit_facts",
+    0.805
    ]
   ]
  }

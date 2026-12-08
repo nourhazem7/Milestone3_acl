@@ -11,8 +11,9 @@ How it decides:
   3. The extracted entities are evidence too: a team and no driver turns a points/wins question
      into constructor_performance; two drivers point to head_to_head; "who won" + a race is a race fact;
      a driver tally needs a driver (or "he/his" in a follow-up).
-  4. No intent words but entities present ("And in 2020?", "What about Norris?") is a FOLLOW-UP:
-     status "rephrase" with no label, so the pipeline keeps the cached intent.
+  4. A message in follow-up FORM ("And in 2020?", "What about Norris?", "2021?") with no intent words is a
+     FOLLOW-UP: status "follow_up" with no label, so the pipeline keeps the cached intent. Anything unclear is
+     status "rephrase": the pipeline must ask the user, never reuse the cached intent for it.
   5. Ties are broken by a fixed order (most specific intent first), so results are deterministic.
 
 Version history (see eval/results/): v1 scored 60.0% on the labelled set; v2 adds the paraphrase
@@ -22,7 +23,7 @@ import re
 
 from integration.contracts import IntentResult, OUT_OF_SCOPE, PODIUM
 
-from .entities import extract
+from .entities import extract, looks_like_follow_up
 
 INTENTS = ["driver_performance", "constructor_performance", "head_to_head", "race_circuit_facts",
            "qualifying_grid", "pit_stops", "season_history", "driver_records", PODIUM, OUT_OF_SCOPE]
@@ -185,7 +186,11 @@ def classify_rules(message):
     best = max(scores.values())
     if best <= 0:
         # 2) no intent words: a follow-up if it names entities or is very short, otherwise out of scope
-        if ext.slots or ext.ambiguous or ext.features or len(text.split()) <= 4:
+        if (ext.slots or ext.ambiguous or ext.features) and looks_like_follow_up(text):
+            return IntentResult(None, "follow_up", 0.0, "rules")     # "And in 2020?": keep the cached intent
+        if ext.slots or ext.ambiguous or ext.features:
+            return IntentResult(None, "rephrase", 0.0, "rules")      # a full question we cannot place: ask
+        if len(text.split()) <= 4:
             return IntentResult(None, "rephrase", 0.0, "rules")
         if not _F1_WORDS.search(text):
             return IntentResult(OUT_OF_SCOPE, "out_of_scope", 1.0, "rules")

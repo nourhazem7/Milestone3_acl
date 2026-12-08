@@ -1,0 +1,18 @@
+FIRST full comparison (embedding v2: 20 examples/intent, masking, MIN_SCORE 0.50, MARGIN 0.01) - Member 1's laptop, 8 Dec 2026
+  rules      labelled  60/60 = 100.0%   (rules v2 were improved on this set: v1 scored 60.0%)
+  embedding  labelled  54/60 =  90.0%   (first time the embedding saw this set)
+  rules      holdout   23/30 =  76.7%
+  embedding  holdout   19/30 =  63.3%
+
+Error analysis of embedding held-out misses:
+  6 of 11 misses (H07, H10, H17, H20, H22, H23) had score 0.0: the embedding never ran. The follow-up check
+  ("no rule keyword + an entity -> follow_up") fired first, so real paraphrased questions such as
+  "Webber or Vettel, who finished higher more often at Red Bull?" were treated as follow-ups.
+  In the app this would also answer such a question with the previously cached intent (a guess) - for the
+  rule-based classifier too.
+  Fix (v3, both classifiers): a follow-up is recognised by its FORM (a cue such as "and ...", "what about ...",
+  or almost no words besides names/years), not by the absence of rule keywords.
+  Also: H28 "best laptop for programming" -> rephrase. Embedding v3 adds the rules' existing independent
+  out-of-scope evidence (no F1 vocabulary and no F1 entity) for low-scoring messages.
+  Genuine embedding errors kept as limitations: "podium finishes" read as podium_prediction (H03),
+  "qualify fastest" read as driver_performance (H13), "best ever result at <circuit>" read as driver_records (H02, H14).

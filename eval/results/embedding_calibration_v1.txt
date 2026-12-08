@@ -1,0 +1,25 @@
+FIRST embedding calibration (before the fix) - run on Member 1's laptop, 8 Dec 2026
+Setup: 10 example phrasings per intent (100), NO entity masking, all-MiniLM-L6-v2.
+Leave-one-out on the example phrasings:
+
+min_score  margin  correct  wrong  rephrase
+     0.30    0.00       48     49         3
+     0.40    0.00       48     45         7
+     0.45    0.02       44     29        27
+     0.50    0.02       43     28        29
+     0.55    0.05       29     15        56   <- "best" by the score rule: unusable (56% rephrase)
+(full table: 30 settings, best correct = 48/100)
+
+Diagnosis:
+ 1. Each intent's 10 examples covered 10 DIFFERENT sub-questions (wins, points, average finish...),
+    so a held-out example usually had no sibling asking the same thing.
+ 2. Similarity was driven by names and years ("Norris", "2021") rather than the question type.
+Fix:
+ 1. 20 examples per intent: every sub-question phrased 2-3 ways.
+ 2. Entity masking before embedding: "How many points did Norris score in 2021?" ->
+    "How many points did [DRIVER] score in [YEAR]?" (nlu/entities.py: mask()).
+Check with a bag-of-words stand-in encoder (no model needed), leave-one-out, no thresholds:
+    10 examples/intent, no masking : 40% correct
+    20 examples/intent, no masking : 70% correct
+    20 examples/intent, masking ON : 77.5% correct
+The rerun with the real model is in embedding_calibration_v2.txt.
