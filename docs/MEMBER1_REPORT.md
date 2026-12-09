@@ -106,8 +106,15 @@ Matching is done longest phrase first ("Red Bull Ring" is a circuit before "Red 
   so "which driver had the best speed" names nobody.
 - **Missing entities** are left out, and the pipeline asks for the slot the template needs.
 - **Prediction view:** the grid position is extracted ("from pole", "starting P5") to pre-fill the form.
-- **Tests:** `python -m tests.test_nlu_entities` passes 23 of 23 cases. The team's 14 integration tests
-  pass with the real NLU.
+- **Tests:**
+  - `python -m tests.test_nlu_entities`: 23 of 23 entity cases.
+  - `python -m tests.test_nlu_behaviour`: 102 single messages in 11 groups (every intent, ambiguous names,
+    team/surname collisions, ordinary words, circuits and races, year formats, follow-ups, out of scope,
+    predictions with grid values, odd input, missing information). 100 pass; 2 are documented limitations.
+  - `python -m tests.test_nlu_conversations`: 19 checks on whole conversations through the real pipeline
+    (follow-ups, clarifying questions and their answers, out of scope in the middle of a chat, the 2020
+    double race at Silverstone). All pass.
+  - The team's 14 integration tests pass with the real NLU.
 
 ## 6. Issues found and fixed (Improvements section)
 
@@ -157,6 +164,7 @@ Matching is done longest phrase first ("Red Bull Ring" is a circuit before "Red 
   - **Why it is not deployed:** the brief asks for one approach to be justified, and the combination would
     make the app depend on PyTorch at runtime.
   - **Caveat:** the idea came from looking at held-out errors, so its held-out score is optimistic.
-- **Entities:** no spelling-mistake matching ("Verstapen" is not found, so the app asks for the driver).
+- **Entities:** no spelling-mistake matching ("Leclerk" is not found) and no first-name-only matching
+  ("Max"). In both cases the app asks the user to rephrase; it does not answer wrongly.
   Forenames alone are not names, except the "Lewis"-type case. Relative dates ("last season") are not
   understood.
