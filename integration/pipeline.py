@@ -123,7 +123,10 @@ class Assistant:
         if ir.status == "out_of_scope" or ir.label == OUT_OF_SCOPE:
             return TurnResult("refuse", REFUSE)
 
-        # (c) unsure: a follow-up keeps the cached intent, anything else is asked again
+        # (c) "rephrase" = the classifier is unsure: ask, never reuse the cached intent for it (brief 1.a).
+        #     "follow_up" = the message names no intent, only entities ("And in 2020?"): keep the cached intent.
+        if ir.status == "rephrase" and not pending:
+            return TurnResult("rephrase", REPHRASE)
         if ir.status != "ok" or not ir.label:
             base = (pending or {}).get("intent") or s.intent
             ext = self.c["extract"](message, base)
@@ -144,7 +147,8 @@ class Assistant:
 
         if ext.ambiguous:                              # e.g. "Schumacher": ask, do not guess
             slot, cands = next(iter(ext.ambiguous.items()))
-            question = "Which driver do you mean? " + ", ".join(
+            what = {"constructor_id": "team", "circuit_id": "circuit"}.get(slot, "driver")
+            question = "Which {} do you mean? ".format(what) + ", ".join(
                 "{}) {}".format(i + 1, c["name"]) for i, c in enumerate(cands))
             s.pending = {"kind": "ambiguous", "slot": slot, "candidates": cands, "intent": intent,
                          "message": message, "source": source, "named": sorted(named),

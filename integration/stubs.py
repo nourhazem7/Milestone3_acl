@@ -114,8 +114,10 @@ class StubNLU:
             if re.search(rx, low):
                 return IntentResult(intent, "ok", 1.0, "rules")
         ext = self.extract(message, None)
-        if ext.slots or ext.ambiguous or len(low.split()) <= 4:
-            return IntentResult(None, "rephrase", 0.0, "rules")      # follow-up or unclear
+        if ext.slots or ext.ambiguous:
+            return IntentResult(None, "follow_up", 0.0, "rules")     # names only entities: a follow-up
+        if len(low.split()) <= 4:
+            return IntentResult(None, "rephrase", 0.0, "rules")      # unclear: ask
         return IntentResult(OUT_OF_SCOPE, "out_of_scope", 1.0, "rules")
 
     # ----------------------------------------------------------- entities
