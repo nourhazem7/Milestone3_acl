@@ -121,6 +121,7 @@ PATTERNS = {
         (r"\bwhere did .{1,40}\bfinish\b|\bon average\b.{0,30}\bfinish|\bfinish(ed|ing)? on average\b|\bhow many (races|grands? prix) did\b", 2),
         (r"\bstarts?\b|\braces? (did|has|have)\b|\bhow many races\b|\baverage (finish|position)\b|\bbest (finish|result)\b|\bcareer\b", 1.5),
         (r"\bhow (well|good) did\b|\bperform(ed|ance)?\b|\bstats\b|\bstatistics\b|\brecord at\b|\bresults? at\b|\bdo at\b|\bdid .{1,20} do\b", 1.5),
+        (r"\bachiev(e|ed|ements?)\b|\baccomplish(ed|ments?)?\b|\bfared?\b|\bhow did .{1,30}\bgo\b|\bhow was .{1,30}\b(season|year)\b", 1.5),
     ],
 }
 _COMPILED = {k: [(re.compile(rx, re.I), w) for rx, w in v] for k, v in PATTERNS.items()}

@@ -140,6 +140,9 @@ Matching is done longest phrase first ("Red Bull Ring" is a circuit before "Red 
    - Fix: both forms added to the prediction pattern.
    - Result: the labelled and held-out scores are unchanged (100% and 76.7%), and past-tense questions
      ("Did Norris get a podium…?") stay `driver_performance`.
+   - In the same live testing, "What did Lotus achieve in 1978?" was asked to rephrase, because
+     "achieve" was not a known performance word. "Achieve", "accomplish", "fare" and "how did … go" were
+     added. It now asks "Which team do you mean?" (Lotus is three teams). Scores unchanged.
 
 ## 7. Remaining limitations
 
