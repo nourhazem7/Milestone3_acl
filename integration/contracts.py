@@ -23,7 +23,8 @@ OUT_OF_SCOPE = "out_of_scope"
 @dataclass
 class IntentResult:
     label: Optional[str]            # an intent name, or None when unsure
-    status: str = "ok"              # "ok" | "rephrase" (unsure/too close) | "out_of_scope"
+    status: str = "ok"              # "ok" | "follow_up" (names no intent: keep the cached one)
+                                    # | "rephrase" (unsure/too close: ask the user) | "out_of_scope"
     score: float = 0.0
     method: str = ""                # "rules" | "embedding" | "llm"
 
