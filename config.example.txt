@@ -5,5 +5,5 @@ USERNAME=neo4j
 PASSWORD=your_password
 # DATABASE=neo4j            (optional; leave out to use the server's default database)
 
-# LLM provider keys go here later, one per line, e.g.
-# GROQ_API_KEY=...
+# LLM provider key (Member 3, llm_layer/client.py). Free key: console.groq.com -> API Keys
+GROQ_API_KEY=key
