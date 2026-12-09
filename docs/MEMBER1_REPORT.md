@@ -133,6 +133,14 @@ Matching is done longest phrase first ("Red Bull Ring" is a circuit before "Red 
    - Problem: the pipeline reused the cached intent whenever the classifier was unsure.
    - Fix: separate statuses, `follow_up` and `rephrase`, and a pipeline patch for Member 4.
 
+5. **Future-tense prediction questions, found while testing the running app.**
+   - Problem: "Is Hamilton going to make the podium…?" and "Do you think Russell will finish top three…?"
+     were not recognised as predictions. "Going to" was not a future marker, and "will finish" with no word
+     in between did not match.
+   - Fix: both forms added to the prediction pattern.
+   - Result: the labelled and held-out scores are unchanged (100% and 76.7%), and past-tense questions
+     ("Did Norris get a podium…?") stay `driver_performance`.
+
 ## 7. Remaining limitations
 
 - **Rules:** they miss paraphrases nobody wrote a pattern for ("which nation does X represent", "how many

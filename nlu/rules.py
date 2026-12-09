@@ -56,7 +56,7 @@ PATTERNS = {
         (r"\bpredict(ion|ed)?\b|\bforecast\b", 3),
         (r"\b(podium|top[- ]?(3|three)) (chances?|probability|odds)\b|\bchances? (of|for) (a |the )?(podium|top[- ]?(3|three))\b", 3),
         (r"\bprobability\b|\blikel(y|ihood)\b|\bodds\b|\bestimate\b|\bchances?\b|\bthe model\b", 2.5),
-        (r"\b(will|would|could|can) .{1,40}\b(finish|end up|get|make|reach|be) .{0,15}\b(on the )?(podium|rostrum|top[- ]?(3|three))\b", 3),
+        (r"\b(will|would|could|can|going to|gonna)\b.{0,40}\b(finish|end up|get|make|reach|be) .{0,15}\b(on the )?(podium|rostrum|top[- ]?(3|three))\b", 3),
         (r"\b(ends?|end up|finish(es)?|be) (up )?(in|on) (the )?(top[- ]?(3|three)|podium|rostrum)\b|\brostrum\b", 2),
     ],
     "pit_stops": [
