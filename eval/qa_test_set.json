@@ -30,7 +30,7 @@
     {"id": "qa_28", "category": "follow_up", "intent": "driver_performance", "template": "driver_season_stats", "prior_turns": ["How many podiums did Leclerc get in 2022?", "What about Norris?"], "question": "2023?", "params": {"driver_id": 846, "year_from": 2023, "year_to": 2023}},
   
     {"id": "qa_29", "category": "ambiguous", "intent": "driver_performance", "template": "driver_season_stats", "question": "How many wins did Schumacher have in 2002?", "clarification_reply": "Michael Schumacher", "params": {"driver_id": 30, "year_from": 2002, "year_to": 2002}},
-    {"id": "qa_30", "category": "ambiguous", "intent": "driver_performance", "template": "driver_season_stats", "question": "How many points did Schumacher score in 2001?", "clarification_reply": "Ralf", "params": {"driver_id": 31, "year_from": 2001, "year_to": 2001}},
+    {"id": "qa_30", "category": "ambiguous", "intent": "driver_performance", "template": "driver_season_stats", "question": "How many points did Schumacher score in 2001?", "clarification_reply": "Ralf", "params": {"driver_id": 23, "year_from": 2001, "year_to": 2001}},
   
     {"id": "qa_31", "category": "empty_result", "intent": "pit_stops", "template": "fastest_pit_stop", "question": "What was the fastest pit stop at the 2005 Italian Grand Prix?", "params": {"race_name": "Italian Grand Prix", "year": 2005}},
     {"id": "qa_32", "category": "empty_result", "intent": "qualifying_grid", "template": "q3_appearances", "question": "How many Q3 appearances did Michael Schumacher make in 1995?", "params": {"driver_id": 30, "year_from": 1995, "year_to": 1995}},

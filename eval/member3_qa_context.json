@@ -18,7 +18,7 @@
       "year_to": 2022,
       "before_date": null
     },
-    "scope": "Points are the sum of race points in the graph; podium = finishing position 1-3; wins = position 1.",
+    "scope": "Points are the sum of Grand Prix race points only (sprint races are not included, so totals from 2021 onward can be lower than official championship totals); podium = finishing position 1-3; wins = position 1.",
     "gold_rows": [
       {
         "driver": "Charles Leclerc",
@@ -50,7 +50,7 @@
       "year_to": 2019,
       "before_date": null
     },
-    "scope": "Points are the sum of race points in the graph; podium = finishing position 1-3; wins = position 1.",
+    "scope": "Points are the sum of Grand Prix race points only (sprint races are not included, so totals from 2021 onward can be lower than official championship totals); podium = finishing position 1-3; wins = position 1.",
     "gold_rows": [
       {
         "driver": "Lewis Hamilton",
@@ -148,7 +148,7 @@
       "year_to": 2019,
       "before_date": null
     },
-    "scope": "Sum of race points per season for both cars; no constructors' standings table in the graph.",
+    "scope": "Sum of Grand Prix race points per season for both cars (sprint races are not included); no constructors' standings table in the graph.",
     "gold_rows": [
       {
         "constructor": "Ferrari",
@@ -681,7 +681,7 @@
     "resolved_params": {
       "year": 2021
     },
-    "scope": "Sum of race points; official tables with dropped scores can differ.",
+    "scope": "Sum of Grand Prix race points only (sprint races are not included); official championship tables (with sprint points or dropped-score rules) can differ.",
     "gold_rows": [
       {
         "season": 2021,
@@ -983,7 +983,7 @@
       "year_to": 2022,
       "before_date": null
     },
-    "scope": "Points are the sum of race points in the graph; podium = finishing position 1-3; wins = position 1.",
+    "scope": "Points are the sum of Grand Prix race points only (sprint races are not included, so totals from 2021 onward can be lower than official championship totals); podium = finishing position 1-3; wins = position 1.",
     "gold_rows": [
       {
         "driver": "Lando Norris",
@@ -1019,7 +1019,7 @@
       "year_to": 2023,
       "before_date": null
     },
-    "scope": "Points are the sum of race points in the graph; podium = finishing position 1-3; wins = position 1.",
+    "scope": "Points are the sum of Grand Prix race points only (sprint races are not included, so totals from 2021 onward can be lower than official championship totals); podium = finishing position 1-3; wins = position 1.",
     "gold_rows": [
       {
         "driver": "Lando Norris",
@@ -1052,7 +1052,7 @@
       "year_to": 2002,
       "before_date": null
     },
-    "scope": "Points are the sum of race points in the graph; podium = finishing position 1-3; wins = position 1.",
+    "scope": "Points are the sum of Grand Prix race points only (sprint races are not included, so totals from 2021 onward can be lower than official championship totals); podium = finishing position 1-3; wins = position 1.",
     "gold_rows": [
       {
         "driver": "Michael Schumacher",
@@ -1073,28 +1073,28 @@
     "question": "How many points did Schumacher score in 2001?",
     "clarification_reply": "Ralf",
     "params": {
-      "driver_id": 31,
+      "driver_id": 23,
       "year_from": 2001,
       "year_to": 2001
     },
     "gold_status": "ok",
     "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)\n      -[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE ra.year >= $year_from AND ra.year <= $year_to AND ($before_date IS NULL OR ra.date < date($before_date))\nRETURN d.forename + ' ' + d.surname AS driver,\n       $year_from AS year_from, $year_to AS year_to,\n       count(r) AS races,\n       sum(r.points) AS points,\n       sum(CASE WHEN r.positionOrder = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN r.positionOrder <= 3 THEN 1 ELSE 0 END) AS podiums\nLIMIT 1",
     "resolved_params": {
-      "driver_id": 31,
+      "driver_id": 23,
       "year_from": 2001,
       "year_to": 2001,
       "before_date": null
     },
-    "scope": "Points are the sum of race points in the graph; podium = finishing position 1-3; wins = position 1.",
+    "scope": "Points are the sum of Grand Prix race points only (sprint races are not included, so totals from 2021 onward can be lower than official championship totals); podium = finishing position 1-3; wins = position 1.",
     "gold_rows": [
       {
-        "driver": "Juan Pablo Montoya",
+        "driver": "Ralf Schumacher",
         "year_from": 2001,
         "year_to": 2001,
         "races": 17,
-        "points": 31.0,
-        "wins": 1,
-        "podiums": 4
+        "points": 49.0,
+        "wins": 3,
+        "podiums": 5
       }
     ]
   },
@@ -1158,7 +1158,7 @@
       "year_to": 2015,
       "before_date": null
     },
-    "scope": "Points are the sum of race points in the graph; podium = finishing position 1-3; wins = position 1.",
+    "scope": "Points are the sum of Grand Prix race points only (sprint races are not included, so totals from 2021 onward can be lower than official championship totals); podium = finishing position 1-3; wins = position 1.",
     "gold_rows": []
   },
   {

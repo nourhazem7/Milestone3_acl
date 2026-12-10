@@ -59,9 +59,9 @@ _H = {
 HINTS = {k: re.compile(v, re.I) for k, v in _H.items()}
 
 SCOPE = {
-    "driver_season_stats": "Points are the sum of race points in the graph; podium = finishing position 1-3; wins = position 1.",
+    "driver_season_stats": "Points are the sum of Grand Prix race points only (sprint races are not included, so totals from 2021 onward can be lower than official championship totals); podium = finishing position 1-3; wins = position 1.",
     "driver_circuit_stats": "Counts races at that circuit in the graph; average finish uses classified finishes only.",
-    "constructor_season_points": "Sum of race points per season for both cars; no constructors' standings table in the graph.",
+    "constructor_season_points": "Sum of Grand Prix race points per season for both cars (sprint races are not included); no constructors' standings table in the graph.",
     "constructor_reliability": "Non-finish = any status other than 'Finished' or '+N Laps' (includes accidents and disqualifications; the graph has no cause category).",
     "teammate_head_to_head": "Only races where both drivers started for the same team; 'ahead' = better race result.",
     "race_podium": "Final classification of that race.",
@@ -71,7 +71,7 @@ SCOPE = {
     "q3_appearances": "Counted from qualifying rows that have a Q3 time (Q3 only exists in some seasons).",
     "fastest_pit_stop": "Pit-stop data only exists for some seasons.",
     "avg_pit_stops": "Average number of stops per driver per race; pit-stop data only exists for some seasons.",
-    "season_points_leader": "Sum of race points; official tables with dropped scores can differ.",
+    "season_points_leader": "Sum of Grand Prix race points only (sprint races are not included); official championship tables (with sprint points or dropped-score rules) can differ.",
     "drivers_in_season": "Drivers with at least one race result that season.",
     "team_changes": "Changed team = no constructor in common between the two seasons; renamed teams count as changes.",
     "driver_profile": "Driver node properties only.",

@@ -1,8 +1,8 @@
 {
   "summary": {
-    "pass": 31,
-    "intent_error": 4,
-    "entity_error": 1,
+    "pass": 34,
+    "intent_error": 0,
+    "entity_error": 2,
     "query_error": 0,
     "other_error": 0
   },
@@ -35,13 +35,13 @@
       "id": "qa_03",
       "category": "standard",
       "question": "How many wins did Hamilton have at Silverstone before 2020?",
-      "stage": "pass",
-      "note": "",
+      "stage": "entity_error",
+      "note": "unresolved clarification: Which driver do you mean? 1) Lewis Hamilton, 2) Duncan Hamilton",
       "expected_intent": "driver_performance",
       "got_intent": "driver_performance",
       "expected_template": "driver_circuit_stats",
-      "got_template": "driver_circuit_stats",
-      "got_kind": "answer"
+      "got_template": null,
+      "got_kind": "clarify"
     },
     {
       "id": "qa_04",
@@ -59,13 +59,13 @@
       "id": "qa_05",
       "category": "standard",
       "question": "How many points did Ferrari score in 2019?",
-      "stage": "intent_error",
-      "note": "expected constructor_performance, got driver_performance",
+      "stage": "pass",
+      "note": "",
       "expected_intent": "constructor_performance",
-      "got_intent": "driver_performance",
+      "got_intent": "constructor_performance",
       "expected_template": "constructor_season_points",
-      "got_template": "driver_season_stats",
-      "got_kind": "clarify"
+      "got_template": "constructor_season_points",
+      "got_kind": "answer"
     },
     {
       "id": "qa_06",
@@ -239,13 +239,13 @@
       "id": "qa_20",
       "category": "standard",
       "question": "Who scored the most points in 2021?",
-      "stage": "intent_error",
-      "note": "expected season_history, got driver_performance",
+      "stage": "pass",
+      "note": "",
       "expected_intent": "season_history",
-      "got_intent": "driver_performance",
+      "got_intent": "season_history",
       "expected_template": "season_points_leader",
-      "got_template": "driver_season_stats",
-      "got_kind": "clarify"
+      "got_template": "season_points_leader",
+      "got_kind": "answer"
     },
     {
       "id": "qa_21",
@@ -311,13 +311,13 @@
       "id": "qa_26",
       "category": "follow_up",
       "question": "And in 2020?",
-      "stage": "pass",
-      "note": "",
+      "stage": "entity_error",
+      "note": "unresolved clarification: Which driver are you asking about?",
       "expected_intent": "driver_performance",
       "got_intent": "driver_performance",
       "expected_template": "driver_circuit_stats",
-      "got_template": "driver_circuit_stats",
-      "got_kind": "answer"
+      "got_template": "driver_season_stats",
+      "got_kind": "clarify"
     },
     {
       "id": "qa_27",
@@ -359,8 +359,8 @@
       "id": "qa_30",
       "category": "ambiguous",
       "question": "How many points did Schumacher score in 2001?",
-      "stage": "entity_error",
-      "note": "params/rows mismatch: got params={'driver_id': 23, 'year_from': 2001, 'year_to': 2001, 'before_date': None}",
+      "stage": "pass",
+      "note": "",
       "expected_intent": "driver_performance",
       "got_intent": "driver_performance",
       "expected_template": "driver_season_stats",
@@ -419,25 +419,25 @@
       "id": "qa_35",
       "category": "out_of_scope",
       "question": "Who won the 2023 Sao Paulo sprint race?",
-      "stage": "intent_error",
-      "note": "expected refuse, got clarify (race_circuit_facts)",
+      "stage": "pass",
+      "note": "",
       "expected_intent": "out_of_scope",
-      "got_intent": "race_circuit_facts",
+      "got_intent": null,
       "expected_template": null,
-      "got_template": "race_podium",
-      "got_kind": "clarify"
+      "got_template": null,
+      "got_kind": "refuse"
     },
     {
       "id": "qa_36",
       "category": "out_of_scope",
       "question": "What is Lewis Hamilton's annual salary at Ferrari?",
-      "stage": "intent_error",
-      "note": "expected refuse, got rephrase (None)",
+      "stage": "pass",
+      "note": "",
       "expected_intent": "out_of_scope",
       "got_intent": null,
       "expected_template": null,
       "got_template": null,
-      "got_kind": "rephrase"
+      "got_kind": "refuse"
     }
   ]
 }
