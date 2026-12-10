@@ -1,16 +1,14 @@
 # Formula 1 Graph-RAG Assistant (ACL Milestone 3)
 
-> Sections marked **TODO** must be completed before final submission. This README explains how to run the app, tests, and evaluation scripts, how the pre-race features and form defaults work, how session state and integration are wired, that the Milestone 2 knowledge graph schema is unchanged, and which questions are refused or return no data.
-
 ## Repository layout
 
 | Folder / File | Contents | Owner |
 |---|---|---|
 | `kg/` | `create_kg.py` and the 9 CSVs from Milestone 2 (rebuilds the knowledge graph) | all |
-| `nlu/` *(plug-in)* | Intent classifier (`intent.py`) and entity extractor (`entities.py`); falls back to `integration/stubs.py` until plugged in | Member 1 |
+| `nlu/` | Intent classifier (`intent.py`: rule-based, deployed; `embedding.py`: all-MiniLM-L6-v2, benchmarked), entity extractor (`entities.py`, `lexicon.py`), 200 examples (`examples.py`) | Member 1 |
 | `retrieval/` | 18 parameterised Cypher templates and query runner (`templates.py`) | Member 2 |
 | `prediction/` | Saved Milestone 1 podium model loader, input validation, chat pre-fill, live SHAP & LIME, and pre-race KG facts (`predictor.py`) | Member 2 |
-| `llm_layer/` *(plug-in)* | Grounded-answer and prediction-explanation prompts and model calls (`generate.py`); falls back to `integration/stubs.py` until plugged in | Member 3 |
+| `llm_layer/`| Grounded-answer and prediction-explanation prompts and model calls (`generate.py`) | Member 3 |
 | `integration/` | Turn pipeline (`pipeline.py`), session entity cache (`session_state.py`), subgraph evidence (`evidence.py`), turn logger (`turn_logger.py`), Neo4j helper (`db.py`), fallback wording (`fallback.py`), contracts (`contracts.py`), stubs (`stubs.py`), and plug-in registry (`registry.py`) | Member 4 |
 | `streamlit_app.py` | Streamlit application (Chat view and Podium Prediction view) | Member 4 |
 | `eval/` | 36-item Q&A test set (`qa_test_set.json`), 6 prediction test cases (`prediction_test_cases.json`), live gold-fact evaluator & Member 3 context exporter (`eval_member2.py`) | Member 2 / all |
@@ -45,11 +43,15 @@ Run all commands from the repository root with your virtual environment active (
    python -m retrieval.templates
    python -m tests.test_integration
    ```
-6. Run the Streamlit app:
+6.   python -m eval.eval_intents          # intent comparison + confusion matrices (eval/results/)
+   python -m tests.test_nlu_entities
+   python -m tests.test_nlu_behaviour
+   python -m tests.test_nlu_conversations
+7. Run the Streamlit app:
    ```bash
    streamlit run streamlit_app.py
    ```
-7. Run Member 2's live evaluation & Member 3 context exports:
+8. Run Member 2's live evaluation & Member 3 context exports:
    ```bash
    python -m eval.eval_member2
    python -m eval.eval_member2 --run-pipeline
@@ -97,7 +99,7 @@ The Streamlit interface (`streamlit_app.py`) renders both the **Chat View** (wit
 
 | Member | File | Signature |
 |---|---|---|
-| 1 | `nlu/intent.py` | `classify(message) -> IntentResult(label, status "ok"/"rephrase"/"out_of_scope", score, method)` |
+| 1 | `nlu/intent.py` | `classify(message) -> IntentResult(label, status "ok"/"follow_up"/"rephrase", score, method)`; `out_of_scope` is a label |
 | 1 | `nlu/entities.py` | `extract(message, intent) -> Extraction(slots, labels, ambiguous, features)` — only what THIS message names, in template parameter names |
 | 2 | `retrieval/templates.py` | `TEMPLATES`, `missing_params(name, entities)`, `build_params(name, entities)`, `run_template(session, name, entities)` *(integrated)* |
 | 2 | `prediction/predictor.py` | `feature_specs()`, `validate(values)`, `predict(values)`, `explain(clean)`, `lookup(driver_id, race_id)`, `prefill(...)`, `graph_facts(...)`, `actual_finish(...)` *(integrated)* |
@@ -126,4 +128,4 @@ The Streamlit interface (`streamlit_app.py`) renders both the **Chat View** (wit
 
 ## Report
 
-**TODO**
+The final report is `Milestone3_Final_Report.pdf` in the repository root.
