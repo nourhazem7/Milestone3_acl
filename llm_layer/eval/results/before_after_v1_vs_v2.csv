@@ -1,0 +1,7 @@
+model,style,correctness_v1,correctness_v2,faithfulness_v1,faithfulness_v2,not_enough_handling_v1,not_enough_handling_v2,over_refusal_rate_v1,over_refusal_rate_v2,markdown_rate_v1,markdown_rate_v2,mean_tokens_in_v1,mean_tokens_in_v2,mean_tokens_out_v1,mean_tokens_out_v2,mean_latency_s_v1,mean_latency_s_v2
+allam-2-7b,few-shot,0.733,0.188,0.442,0.357,0.333,0.333,0.0,1.0,0.047,0.0,2161.0,2528.0,89.3,48.9,20.258,24.133
+allam-2-7b,zero-shot,0.932,0.921,0.86,0.744,0.0,0.667,0.0,0.05,0.093,0.116,597.0,692.3,93.6,93.8,4.59,5.51
+openai/gpt-oss-120b,few-shot,0.992,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.023,0.0,1897.7,2243.6,73.0,74.0,9.122,11.586
+openai/gpt-oss-120b,zero-shot,0.983,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.163,0.023,569.7,657.6,86.7,80.4,2.582,3.197
+qwen/qwen3.8-27b,few-shot,0.992,1.0,1.0,1.0,1.0,1.0,0.0,0.075,0.0,0.0,2035.3,2385.7,42.4,51.5,38.941,18.231
+qwen/qwen3.8-27b,zero-shot,1.0,0.992,1.0,1.0,1.0,1.0,0.0,0.1,0.0,0.0,557.3,646.7,52.5,52.9,2.446,3.225

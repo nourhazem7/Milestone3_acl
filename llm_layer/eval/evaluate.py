@@ -15,6 +15,8 @@ CHAT ANSWERS, per model and prompting style
   refusal        out-of-scope -> the refusal message, empty result -> "no data" (both fixed
                  replies of the pipeline), and "results not enough" items: the FIRST sentence
                  must say the data is not enough and nothing may be invented.
+  over-refusal   share of in-scope answers (the rows DO hold the answer) whose first sentence
+                 still says the data is not enough: the cost side of a stricter "not enough" rule.
   markdown       share of answers with **bold** or list markers (the prompt asks for prose).
   causal flag    share of answers with cause words (because, led to, due to ...).
   latency, tokens   means over the answers that called a model.
@@ -70,7 +72,8 @@ MARKDOWN = re.compile(r"\*\*|^\s*[-*•]\s|^\s*\d+\.\s", re.M)
 
 
 def clean_text(s):
-    s = unicodedata.normalize("NFKC", str(s))
+    s = re.sub(r"(?<=\d)[\u202f\u2009\u00a0](?=\d{3}\b)", "", str(s))   # 27\u202f543 -> 27543 (thin-space thousands)
+    s = unicodedata.normalize("NFKC", s)
     return s.replace("’", "'").replace("‘", "'").replace("‑", "-").replace("‐", "-")
 
 
@@ -132,8 +135,10 @@ def qa_scores(tag):
         out = []
         for name in f1_names:
             n = norm(name)
+            core = n.replace(" grand prix", "").strip()        # "Monaco Grand Prix" is fine when "Monaco" is asked
             if len(n) > 3 and re.search(r"\b" + re.escape(n) + r"\b", a) and n not in ctx \
-                    and not (name in vocab["drivers"] and n.split()[-1] in ctx):
+                    and not (name in vocab["drivers"] and n.split()[-1] in ctx) \
+                    and not (name in vocab["races"] and len(core) > 3 and core in ctx):
                 out.append(name)
         return sorted({e for e in out if not any(e != o and norm(e) in norm(o) for o in out)})
 
@@ -148,6 +153,8 @@ def qa_scores(tag):
                "tokens_in": r["tokens_in"], "tokens_out": r["tokens_out"]}
         llm_ok = r["source"] == "llm" and not r["error"]
         if it["kind"] == "in_scope" and llm_ok:
+            first = re.split(r"(?<=[.!?])\s+", text.strip())[0]
+            row["over_refusal"] = int(bool(re.search(r"not enough|insufficient|cannot answer|can't answer", first, re.I)))
             found = [g for g in it["gold"] if fact_found(g, text, nums)]
             row["correctness"] = len(found) / len(it["gold"])
             row["missing_facts"] = [g for g in it["gold"] if g not in found]
@@ -178,6 +185,7 @@ def qa_scores(tag):
             "out_of_scope_refusal": round(x[x.kind == "out_of_scope"].refused_ok.mean(), 3),
             "empty_result_handling": round(x[x.kind == "empty"].refused_ok.mean(), 3),
             "not_enough_handling": round(x[x.kind == "insufficient"].refused_ok.mean(), 3),
+            "over_refusal_rate": round(x[x.kind == "in_scope"].over_refusal.mean(), 3),
             "causal_language_rate": round(lx.causal_flag.mean(), 3),
             "markdown_rate": round(lx.markdown.mean(), 3),
             "api_failures": int(x.error.sum()),
@@ -302,7 +310,7 @@ print(f"\nQualitative sheet: results/qualitative_sheet_{args.tag}.csv ({len(q)} 
 
 if args.compare:
     _, s2 = qa_scores(args.compare)
-    keys = ["correctness", "faithfulness", "not_enough_handling", "markdown_rate",
+    keys = ["correctness", "faithfulness", "not_enough_handling", "over_refusal_rate", "markdown_rate",
             "mean_tokens_in", "mean_tokens_out", "mean_latency_s"]
     m = s.merge(s2, on=["model", "style"], suffixes=(f"_{args.tag}", f"_{args.compare}"))
     cols = ["model", "style"] + [c for k in keys for c in (f"{k}_{args.tag}", f"{k}_{args.compare}")]

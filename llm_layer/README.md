@@ -4,7 +4,7 @@ Plugged into the app through `integration/registry.py` (contract in `integration
 
 | Name | What it does |
 |---|---|
-| `MODEL_IDS` | `qwen/qwen3.8-27b` (Alibaba, 27B), `openai/gpt-oss-120b` (OpenAI, 120B), `allam-2-7b` (SDAIA, 7B), all on Groq |
+| `MODEL_IDS` | `openai/gpt-oss-120b` (OpenAI, 120B, default Model A), `qwen/qwen3.8-27b` (Alibaba, 27B, Model B), `allam-2-7b` (SDAIA, 7B), all on Groq |
 | `generate_answer(model_id, ctx)` | rewrites the retrieved rows into 1-3 sentences (prompt: persona + context + task, `prompts.py`) |
 | `generate_explanation(model_id, payload)` | explains a podium prediction from its SHAP values, without causal claims |
 

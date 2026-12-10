@@ -26,9 +26,9 @@ from .client import chat
 
 # Three families, three sizes (all free on Groq). Order = default order in the sidebar.
 MODEL_IDS = [
-    "qwen/qwen3.8-27b",        # Alibaba Qwen, 27B  - deployed default (best in our evaluation)
-    "openai/gpt-oss-120b",     # OpenAI gpt-oss, 120B
-    "allam-2-7b",              # SDAIA ALLaM, 7B
+    "openai/gpt-oss-120b",     # OpenAI gpt-oss, 120B - deployed default (Model A): best with prompt v2, zero-shot
+    "qwen/qwen3.8-27b",        # Alibaba Qwen, 27B    - Model B
+    "allam-2-7b",              # SDAIA ALLaM, 7B      - compared, not recommended (adds facts)
 ]
 MODEL_INFO = {
     "qwen/qwen3.8-27b": "Alibaba Qwen 3.8, 27B (medium)",
@@ -36,7 +36,9 @@ MODEL_INFO = {
     "allam-2-7b": "SDAIA ALLaM 2, 7B (small)",
 }
 
-# Deployed prompt settings (chosen from the evaluation in llm_layer/eval)
+# Deployed prompt settings, chosen from the evaluation in llm_layer/eval (results/scores_v1/v2.csv):
+# gpt-oss-120b + prompt v2 + zero-shot = correctness 1.000, faithfulness 1.000, "not enough" 1.000,
+# over-refusal 0.000, ~3 s per answer, ~650 input tokens (few-shot costs ~3.5x the input tokens for no gain).
 PROMPT_VERSION = "v2"
 FEW_SHOT = False
 

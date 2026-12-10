@@ -1,0 +1,7 @@
+model,style,correctness,faithfulness,out_of_scope_refusal,empty_result_handling,not_enough_handling,over_refusal_rate,causal_language_rate,markdown_rate,api_failures,mean_latency_s,mean_tokens_in,mean_tokens_out,answers_scored
+allam-2-7b,few-shot,0.188,0.357,1.0,1.0,0.333,1.0,0.0,0.0,1,24.133,2528.0,48.9,42
+allam-2-7b,zero-shot,0.921,0.744,1.0,1.0,0.667,0.05,0.0,0.116,0,5.51,692.3,93.8,43
+openai/gpt-oss-120b,few-shot,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0,11.586,2243.6,74.0,43
+openai/gpt-oss-120b,zero-shot,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.023,0,3.197,657.6,80.4,43
+qwen/qwen3.8-27b,few-shot,1.0,1.0,1.0,1.0,1.0,0.075,0.0,0.0,0,18.231,2385.7,51.5,43
+qwen/qwen3.8-27b,zero-shot,0.992,1.0,1.0,1.0,1.0,0.1,0.0,0.0,0,3.225,646.7,52.9,43
